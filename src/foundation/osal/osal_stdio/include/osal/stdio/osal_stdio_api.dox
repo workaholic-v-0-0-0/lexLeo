@@ -5,10 +5,14 @@
  * @brief Low-level OSAL standard I/O abstraction.
  *
  * @details
- * The `osal_stdio` module provides portable low-level standard I/O primitives
- * through the Operating System Abstraction Layer.
+ * The `osal_stdio` module provides portable low-level standard I/O services
+ * through the injectable `osal_stdio_ops_t` operations table.
  *
- * It is responsible for standard stream access, stream reads and writes,
- * flushing, error-state queries, end-of-file queries, and injectable standard
- * I/O services.
+ * It provides access to standard streams, blocking reads, non-blocking
+ * single-byte reads, writes, and output flushing. Operation statuses report
+ * success, end-of-input, temporary unavailability, or errors.
+ *
+ * Non-blocking input requires explicit preparation. Input restoration
+ * releases the resources acquired and restores the state modified by that
+ * preparation.
  */

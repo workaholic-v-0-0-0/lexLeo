@@ -1,6 +1,7 @@
 @page testing_foundation_osal_stdio_unit osal_stdio unit tests
 
 It covers:
+
 - `osal_stdio_default_ops()`
 - `osal_stdio_ops_t::get_stdin()`
 - `osal_stdio_ops_t::get_stdout()`
@@ -15,19 +16,33 @@ See @ref specifications_osal_stdio_default_ops "osal_stdio_default_ops() specifi
 
 ## Functions under test
 
-~~~c
+```c
 const osal_stdio_ops_t *osal_stdio_default_ops(void);
-~~~
+```
 
 ## Test doubles
 
-- none
+- None.
 
 ## Tested scenarios
 
 | WHEN | EXPECT |
 |---|---|
-| `osal_stdio_default_ops()` is called | returns a non-`NULL` pointer to an `osal_stdio_ops_t`;<br>`ret->get_stdin != NULL`;<br>`ret->get_stdout != NULL`;<br>`ret->get_stderr != NULL`;<br>`ret->read != NULL`;<br>`ret->write != NULL`;<br>`ret->flush != NULL`;<br>`ret->error != NULL`;<br>`ret->eof != NULL` |
+| `osal_stdio_default_ops()` is called | Returns a non-`NULL` pointer to an `osal_stdio_ops_t`; all nine operation pointers listed below are non-`NULL`. |
+
+Checked operation pointers:
+
+- `get_stdin`
+- `get_stdout`
+- `get_stderr`
+- `read`
+- `try_read_byte`
+- `write`
+- `flush`
+- `prepare_input`
+- `restore_input`
+
+This test checks the presence of the operations, not their behavior.
 
 ---
 
@@ -38,19 +53,19 @@ See @ref specifications_osal_stdio_get_stdin "osal_stdio_ops_t::get_stdin() spec
 
 ## Functions under test
 
-~~~c
+```c
 OSAL_STDIO *(*get_stdin)(void);
-~~~
+```
 
 ## Test doubles
 
-- none
+- None.
 
 ## Tested scenarios
 
 | WHEN | EXPECT |
 |---|---|
-| `osal_stdio_ops_t::get_stdin()` is called twice through the default operations table | each call returns a non-`NULL` `OSAL_STDIO *`;<br>both calls return the same handle instance |
+| `get_stdin()` is called twice through the default operations table | Each call returns a non-`NULL` `OSAL_STDIO *`, and both calls return the same handle instance. |
 
 ---
 
@@ -61,19 +76,19 @@ See @ref specifications_osal_stdio_get_stdout "osal_stdio_ops_t::get_stdout() sp
 
 ## Functions under test
 
-~~~c
+```c
 OSAL_STDIO *(*get_stdout)(void);
-~~~
+```
 
 ## Test doubles
 
-- none
+- None.
 
 ## Tested scenarios
 
 | WHEN | EXPECT |
 |---|---|
-| `osal_stdio_ops_t::get_stdout()` is called twice through the default operations table | each call returns a non-`NULL` `OSAL_STDIO *`;<br>both calls return the same handle instance |
+| `get_stdout()` is called twice through the default operations table | Each call returns a non-`NULL` `OSAL_STDIO *`, and both calls return the same handle instance. |
 
 ---
 
@@ -84,16 +99,16 @@ See @ref specifications_osal_stdio_get_stderr "osal_stdio_ops_t::get_stderr() sp
 
 ## Functions under test
 
-~~~c
+```c
 OSAL_STDIO *(*get_stderr)(void);
-~~~
+```
 
 ## Test doubles
 
-- none
+- None.
 
 ## Tested scenarios
 
 | WHEN | EXPECT |
 |---|---|
-| `osal_stdio_ops_t::get_stderr()` is called twice through the default operations table | each call returns a non-`NULL` `OSAL_STDIO *`;<br>both calls return the same handle instance |
+| `get_stderr()` is called twice through the default operations table | Each call returns a non-`NULL` `OSAL_STDIO *`, and both calls return the same handle instance. |

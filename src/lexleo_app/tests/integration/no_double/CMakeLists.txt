@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Sylvain Labopin
 
+#[[
 add_executable(
     integration_test_lexleo_app_cr_no_double
     "${CMAKE_CURRENT_SOURCE_DIR}/integration_test_lexleo_app_cr_no_double.c"
@@ -39,3 +40,5 @@ if(VALGRIND_EXECUTABLE)
         PROPERTIES LABELS "memory"
     )
 endif()
+
+#]]

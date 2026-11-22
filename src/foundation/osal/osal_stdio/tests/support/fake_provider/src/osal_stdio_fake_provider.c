@@ -21,10 +21,11 @@ const osal_stdio_ops_t *osal_stdio_test_fake_ops(void)
 		.get_stdout = fake_get_stdio_stdout,
 		.get_stderr = fake_get_stdio_stderr,
 		.read = fake_stdio_read,
+		.try_read_byte = fake_stdio_try_read_byte,
 		.write = fake_stdio_write,
 		.flush = fake_stdio_flush,
-		.error = fake_stdio_error,
-		.eof = fake_stdio_eof
+		.prepare_input = fake_stdio_prepare_input,
+		.restore_input = fake_stdio_restore_input
 	};
 	return &FAKE_STDIO_OPS;
 }

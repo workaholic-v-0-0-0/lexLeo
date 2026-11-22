@@ -8,12 +8,13 @@
  * @brief Fake stdio backend for unit tests.
  *
  * @details
- * This header declares fake standard streams and stdio-like operations for
- * tests.
+ * Declares fake standard streams and configurable OSAL standard I/O
+ * operations for tests.
  *
- * Tests can configure stream contents and operation results, inspect buffered
- * and flushed data, reset fake state, and observe read, write, flush, error,
- * and EOF calls.
+ * Tests can configure stream contents, end-of-input conditions, and
+ * operation statuses; inspect buffered and flushed data; reset fake state;
+ * and observe standard stream access, reads, non-blocking single-byte reads,
+ * writes, flushing, and input preparation and restoration.
  */
 
 #ifndef LEXLEO_FAKE_STDIO_H
@@ -42,9 +43,13 @@ typedef struct fake_stdio_t
 
 	/* cfg */
 
-	int next_error_ret;
-	int next_flush_ret;
+	osal_stdio_status_t next_read_st;
+	osal_stdio_status_t next_try_read_byte_ret;
+	osal_stdio_status_t next_write_st;
+	osal_stdio_status_t next_flush_ret;
 	bool end_of_input_has_been_signaled;
+	osal_stdio_status_t next_prepare_input_ret;
+	osal_stdio_status_t next_restore_input_ret;
 
 	/* spy */
 
@@ -53,21 +58,27 @@ typedef struct fake_stdio_t
 	size_t last_read_size;
 	size_t last_read_nmemb;
 	OSAL_STDIO *last_read_stdio;
+	osal_stdio_status_t *last_read_st;
+
+	size_t try_read_byte_call_count;
+	uint8_t *last_try_read_byte_out;
+	OSAL_STDIO *last_try_read_byte_stdio;
 
 	size_t write_call_count;
 	const void *last_write_ptr;
 	size_t last_write_size;
 	size_t last_write_nmemb;
 	OSAL_STDIO *last_write_stdio;
+	osal_stdio_status_t *last_write_st;
 
 	size_t flush_call_count;
 	OSAL_STDIO *last_flush_stdio;
 
-	size_t error_call_count;
-	OSAL_STDIO *last_error_stdio;
+	size_t prepare_input_call_count;
+	OSAL_STDIO *last_prepare_input_stdio;
 
-	size_t eof_call_count;
-	OSAL_STDIO *last_eof_stdio;
+	size_t restore_input_call_count;
+	OSAL_STDIO *restore_input_stdio;
 
 } fake_stdio_t;
 
@@ -117,17 +128,25 @@ size_t fake_stdio_read(
 	void *ptr,
 	size_t size,
 	size_t nmemb,
+	OSAL_STDIO *stdio,
+	osal_stdio_status_t *st);
+
+osal_stdio_status_t fake_stdio_try_read_byte(
+	uint8_t *out,
 	OSAL_STDIO *stdio);
 
 size_t fake_stdio_write(
 	const void *ptr,
 	size_t size,
 	size_t nmemb,
-	OSAL_STDIO *stdio);
+	OSAL_STDIO *stdio,
+	osal_stdio_status_t *st);
 
-int fake_stdio_flush(OSAL_STDIO *stdio);
-int fake_stdio_error(OSAL_STDIO *stdio);
-int fake_stdio_eof(OSAL_STDIO *stdio);
+osal_stdio_status_t fake_stdio_flush(OSAL_STDIO *stdio);
+
+osal_stdio_status_t fake_stdio_prepare_input(OSAL_STDIO *stdio);
+
+osal_stdio_status_t fake_stdio_restore_input(OSAL_STDIO *stdio);
 
 #ifdef __cplusplus
 }

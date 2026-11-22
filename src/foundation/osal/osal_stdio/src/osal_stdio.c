@@ -5,11 +5,14 @@
 /**
  * @file osal_stdio.c
  * @ingroup osal_stdio_internal_group
- * @brief Default implementation of the `osal_stdio` module.
+ * @brief Common implementation of the default `osal_stdio` backend.
  *
  * @details
- * This file implements the default standard I/O backend and exposes it through
- * the injectable `osal_stdio_ops_t` operations table.
+ * Provides standard output and error handles, output operations, and
+ * errno-to-status mapping.
+ *
+ * Exposes common and platform-specific services through the injectable
+ * `osal_stdio_ops_t` operations table.
  */
 
 #include "internal/osal_stdio_internal.h"
@@ -19,17 +22,17 @@
 #include "policy/lexleo_cstd_types.h"
 #include "policy/lexleo_assert.h"
 #include "policy/lexleo_cstd_io.h"
-#include "policy/lexleo_cstd_arg.h"
+#include "policy/lexleo_cstd_errno.h"
 
-static struct OSAL_STDIO g_stdin  = { .fp = NULL };
-static struct OSAL_STDIO g_stdout = { .fp = NULL };
-static struct OSAL_STDIO g_stderr = { .fp = NULL };
+static struct OSAL_STDIO g_stdout = {
+	.fp = NULL,
+	.platform_info = NULL /* N/A */
+};
 
-static OSAL_STDIO *osal_stdio_stdin(void)
-{
-	if (!g_stdin.fp) g_stdin.fp = stdin;
-	return &g_stdin;
-}
+static struct OSAL_STDIO g_stderr = {
+	.fp = NULL,
+	.platform_info = NULL /* N/A */
+};
 
 static OSAL_STDIO *osal_stdio_stdout(void)
 {
@@ -43,55 +46,72 @@ static OSAL_STDIO *osal_stdio_stderr(void)
 	return &g_stderr;
 }
 
-static size_t osal_stdio_read(
-	void *ptr,
-	size_t size,
-	size_t nmemb,
-	OSAL_STDIO *stdio)
+osal_stdio_status_t osal_stdio_map_errno(int errnum)
 {
-	LEXLEO_ASSERT(stdio);
-	return fread(ptr, size, nmemb, stdio->fp);
+#ifdef EAGAIN
+	if (errnum == EAGAIN) {
+		return OSAL_STDIO_STATUS_WOULD_BLOCK;
+	}
+#endif
+
+#ifdef EWOULDBLOCK
+	if (errnum == EWOULDBLOCK) {
+		return OSAL_STDIO_STATUS_WOULD_BLOCK;
+	}
+#endif
+
+#ifdef EINVAL
+	if (errnum == EINVAL) {
+		return OSAL_STDIO_STATUS_INVALID;
+	}
+#endif
+
+	return OSAL_STDIO_STATUS_IO_ERROR;
 }
 
 static size_t osal_stdio_write(
 	const void *ptr,
 	size_t size,
 	size_t nmemb,
-	OSAL_STDIO *stdio)
+	OSAL_STDIO *stdio,
+	osal_stdio_status_t *st)
 {
-	LEXLEO_ASSERT(stdio);
-	return fwrite(ptr, size, nmemb, stdio->fp);
+	LEXLEO_ASSERT(ptr && stdio && stdio->fp);
+	if (st) {
+		*st = OSAL_STDIO_STATUS_OK;
+	}
+	clearerr(stdio->fp);
+	errno = 0;
+	size_t ret = fwrite(ptr, size, nmemb, stdio->fp);
+	int saved_errno = errno;
+	if (ferror(stdio->fp) && st) {
+		*st = osal_stdio_map_errno(saved_errno);
+	}
+	return ret;
 }
 
-static int osal_stdio_flush(OSAL_STDIO *stdio)
+static osal_stdio_status_t osal_stdio_flush(OSAL_STDIO *stdio)
 {
-	LEXLEO_ASSERT(stdio);
-	return fflush(stdio->fp);
-}
-
-static int osal_stdio_error(OSAL_STDIO *stdio)
-{
-	LEXLEO_ASSERT(stdio);
-	return ferror(stdio->fp);
-}
-
-static int osal_stdio_eof(OSAL_STDIO *stdio)
-{
-	LEXLEO_ASSERT(stdio);
-	return feof(stdio->fp);
+	LEXLEO_ASSERT(stdio && stdio->fp);
+	if (fflush(stdio->fp) == 0) {
+		return OSAL_STDIO_STATUS_OK;
+	} else {
+		return osal_stdio_map_errno(errno);
+	}
 }
 
 const osal_stdio_ops_t *osal_stdio_default_ops(void)
 {
 	static const osal_stdio_ops_t OPS = {
-		.get_stdin = osal_stdio_stdin,
+		.get_stdin = osal_stdio_platform_stdin,
 		.get_stdout = osal_stdio_stdout,
 		.get_stderr = osal_stdio_stderr,
-		.read = osal_stdio_read,
+		.read = osal_stdio_platform_read,
+		.try_read_byte = osal_stdio_platform_try_read_byte,
 		.write = osal_stdio_write,
 		.flush = osal_stdio_flush,
-		.error = osal_stdio_error,
-		.eof = osal_stdio_eof
+		.prepare_input = osal_stdio_platform_prepare_input,
+		.restore_input = osal_stdio_platform_restore_input
 	};
 	return &OPS;
 }

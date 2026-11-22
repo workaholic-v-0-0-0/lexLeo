@@ -104,29 +104,53 @@ size_t fake_stdio_read(
 	void *ptr,
 	size_t size,
 	size_t nmemb,
-	OSAL_STDIO *stdio)
+	OSAL_STDIO *stdio,
+	osal_stdio_status_t *st)
 {
-	fake_stdio_t *fake_stdio;
+	assert_non_null(stdio);
+	fake_stdio_t *fake_stdio = osal_stdio_to_fake_stdio(stdio);
 	size_t requested_bytes;
 	size_t available_bytes;
 	size_t readable_bytes;
 	size_t readable_nmemb;
 
-	if (!ptr || !stdio || size == 0 || nmemb == 0) {
-		return 0;
+	if (st) {
+		*st = fake_stdio->next_read_st;
 	}
-
-	fake_stdio = osal_stdio_to_fake_stdio(stdio);
 
 	fake_stdio->read_call_count++;
 	fake_stdio->last_read_ptr = ptr;
 	fake_stdio->last_read_size = size;
 	fake_stdio->last_read_nmemb = nmemb;
 	fake_stdio->last_read_stdio = stdio;
+	fake_stdio->last_read_st = st;
+
+	if (size == 0 || nmemb == 0) {
+		if (st) {
+			*st = OSAL_STDIO_STATUS_OK;
+		}
+		return 0;
+	}
+
+	assert_non_null(ptr);
+
+	if (nmemb > SIZE_MAX / size) {
+		if (st) {
+			*st = OSAL_STDIO_STATUS_INVALID;
+		}
+		return 0;
+	}
 
 	if (fake_stdio->read_pos >= fake_stdio->buffered_len) {
+		assert_true(
+			fake_stdio->end_of_input_has_been_signaled
+			|| fake_stdio->next_read_st != OSAL_STDIO_STATUS_OK
+		);
 		if (fake_stdio->end_of_input_has_been_signaled) {
 			fake_stdio->end_of_input_has_been_encountered = true;
+			if (st) {
+				*st = OSAL_STDIO_STATUS_EOF;
+			}
 		}
 		return 0;
 	}
@@ -154,36 +178,99 @@ size_t fake_stdio_read(
 	   && fake_stdio->end_of_input_has_been_signaled
 	) {
 		fake_stdio->end_of_input_has_been_encountered = true;
+		if (st) {
+			*st = OSAL_STDIO_STATUS_EOF;
+		}
+	}
+
+	if (readable_nmemb < nmemb) {
+		assert_true(
+			fake_stdio->end_of_input_has_been_signaled
+			|| fake_stdio->next_read_st != OSAL_STDIO_STATUS_OK
+		);
 	}
 
 	return readable_nmemb;
+}
+
+osal_stdio_status_t fake_stdio_try_read_byte(
+	uint8_t *out,
+	OSAL_STDIO *stdio
+) {
+	assert_non_null(out);
+	assert_non_null(stdio);
+
+	fake_stdio_t *fake_stdio = osal_stdio_to_fake_stdio(stdio);
+
+	fake_stdio->try_read_byte_call_count++;
+	fake_stdio->last_try_read_byte_out = out;
+	fake_stdio->last_try_read_byte_stdio = stdio;
+
+	if (fake_stdio->next_try_read_byte_ret != OSAL_STDIO_STATUS_OK) {
+		if (fake_stdio->next_try_read_byte_ret == OSAL_STDIO_STATUS_EOF) {
+			fake_stdio->end_of_input_has_been_encountered = true;
+		}
+		return fake_stdio->next_try_read_byte_ret;
+	}
+
+	if (fake_stdio->read_pos >= fake_stdio->buffered_len) {
+		if (fake_stdio->end_of_input_has_been_signaled) {
+			fake_stdio->end_of_input_has_been_encountered = true;
+			return OSAL_STDIO_STATUS_EOF;
+		}
+		return OSAL_STDIO_STATUS_WOULD_BLOCK;
+	}
+
+	*out = fake_stdio->buffered_backing[fake_stdio->read_pos];
+	fake_stdio->read_pos++;
+
+	return OSAL_STDIO_STATUS_OK;
 }
 
 size_t fake_stdio_write(
 	const void *ptr,
 	size_t size,
 	size_t nmemb,
-	OSAL_STDIO *stdio)
+	OSAL_STDIO *stdio,
+	osal_stdio_status_t *st)
 {
+	assert_non_null(stdio);
+	assert_non_null(ptr);
 	fake_stdio_t *fake_stdio;
 	size_t requested_bytes;
 	size_t available_bytes;
 	size_t writable_bytes;
 	size_t writable_nmemb;
 
-	if (!ptr || !stdio || size == 0 || nmemb == 0) {
-		return 0;
-	}
-
 	fake_stdio = osal_stdio_to_fake_stdio(stdio);
+
+	if (st) {
+		*st = fake_stdio->next_write_st;
+	}
 
 	fake_stdio->write_call_count++;
 	fake_stdio->last_write_ptr = ptr;
 	fake_stdio->last_write_size = size;
 	fake_stdio->last_write_nmemb = nmemb;
 	fake_stdio->last_write_stdio = stdio;
+	fake_stdio->last_write_st = st;
+
+	if (size == 0 || nmemb == 0) {
+		if (st) {
+			*st = OSAL_STDIO_STATUS_OK;
+		}
+		return 0;
+	}
+
+	if (nmemb > SIZE_MAX / size) {
+		if (st) {
+			*st = OSAL_STDIO_STATUS_INVALID;
+		}
+		return 0;
+	}
 
 	if (fake_stdio->buffered_len >= FAKE_STDIO_BUF_SIZE) {
+		assert_true(fake_stdio->next_write_st == OSAL_STDIO_STATUS_IO_ERROR);
 		return 0;
 	}
 
@@ -194,6 +281,9 @@ size_t fake_stdio_write(
 		: available_bytes;
 
 	writable_nmemb = writable_bytes / size;
+	if (writable_nmemb < nmemb) {
+		assert_true(fake_stdio->next_write_st == OSAL_STDIO_STATUS_IO_ERROR);
+	}
 	writable_bytes = writable_nmemb * size;
 
 	if (writable_bytes > 0) {
@@ -204,33 +294,35 @@ size_t fake_stdio_write(
 	return writable_nmemb;
 }
 
-int fake_stdio_flush(OSAL_STDIO *stdio)
+osal_stdio_status_t fake_stdio_flush(OSAL_STDIO *stdio)
 {
-	fake_stdio_t *fake_stdio;
+	assert_non_null(stdio);
+	fake_stdio_t *fake_stdio = osal_stdio_to_fake_stdio(stdio);
 	size_t flushable_bytes;
 	size_t available_sink_bytes;
 
-	if (!stdio) {
-		return -1;
-	}
-
-	fake_stdio = osal_stdio_to_fake_stdio(stdio);
+	osal_stdio_status_t ret = fake_stdio->next_flush_ret;
 
 	fake_stdio->flush_call_count++;
 	fake_stdio->last_flush_stdio = stdio;
 
 	if (fake_stdio->buffered_len == 0) {
-		return 0;
+		return ret;
 	}
 
 	if (fake_stdio->sink_len >= FAKE_STDIO_BUF_SIZE) {
-		return 0;
+		assert_true(ret == OSAL_STDIO_STATUS_IO_ERROR);
+		return ret;
 	}
 
 	available_sink_bytes = FAKE_STDIO_BUF_SIZE - fake_stdio->sink_len;
 	flushable_bytes = (fake_stdio->buffered_len < available_sink_bytes)
 		? fake_stdio->buffered_len
 		: available_sink_bytes;
+
+	if (flushable_bytes != fake_stdio->buffered_len) {
+		assert_true(fake_stdio->next_flush_ret == OSAL_STDIO_STATUS_IO_ERROR);
+	}
 
 	if (flushable_bytes > 0) {
 		osal_memcpy(
@@ -262,26 +354,23 @@ int fake_stdio_flush(OSAL_STDIO *stdio)
 		fake_stdio->read_pos = fake_stdio->buffered_len;
 	}
 
-	if (fake_stdio->next_flush_ret != 0)
-		return fake_stdio->next_flush_ret;
-
-	return 0;
+	return ret;
 }
 
-int fake_stdio_error(OSAL_STDIO *stdio)
+osal_stdio_status_t fake_stdio_prepare_input(OSAL_STDIO *stdio)
 {
 	assert_non_null(stdio);
 	fake_stdio_t *fake_stdio = osal_stdio_to_fake_stdio(stdio);
-	fake_stdio->error_call_count++;
-	fake_stdio->last_error_stdio = stdio;
-	return fake_stdio->next_error_ret;
+	fake_stdio->prepare_input_call_count++;
+	fake_stdio->last_prepare_input_stdio = stdio;
+	return fake_stdio->next_prepare_input_ret;
 }
 
-int fake_stdio_eof(OSAL_STDIO *stdio)
+osal_stdio_status_t fake_stdio_restore_input(OSAL_STDIO *stdio)
 {
 	assert_non_null(stdio);
 	fake_stdio_t *fake_stdio = osal_stdio_to_fake_stdio(stdio);
-	fake_stdio->eof_call_count++;
-	fake_stdio->last_eof_stdio = stdio;
-	return fake_stdio->end_of_input_has_been_encountered;
+	fake_stdio->restore_input_call_count++;
+	fake_stdio->restore_input_stdio = stdio;
+	return fake_stdio->next_restore_input_ret;
 }

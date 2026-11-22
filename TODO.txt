@@ -1,7 +1,18 @@
-<here> add stream_try_read(), a non-blocking read operation;
-       extend stream statuses with STREAM_STATUS_WOULD_BLOCK;
-       implement the required adapter and OSAL support
-<here> then resume lexleo_vm development to support lexleo_app_run()
+- finish stream integration:
+    - expose stream_try_read_byte();
+    - implement the required adapter support;
+    - update tests and documentation
+- migrate and reactivate the tests disabled during this migration:
+    - osal_stdio_doubled stream integration tests
+    - stdio_stream adapter unit tests
+    - lexleo_vm unit tests
+    - lexleo_app unit tests
+    - lexleo_app no_double integration tests
+- resume lexleo_vm development to support lexleo_app_run()
+
+
+
+
 
 draft:
 
@@ -170,3 +181,9 @@ files_table:
     data_offset
     size
 with a file of name "lexleo_boot.lexleo_exe"
+
+
+CPU registers:
+    CR3: address of a table of mappings virtual address -> physical address
+    IDTR: address of the table which contains the address of the codes to execute to handle an interruption request or a cpu exception
+

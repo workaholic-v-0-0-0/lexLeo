@@ -3,23 +3,36 @@
 # Signature
 
 ```c
-int (*flush)(OSAL_STDIO *stdio);
+osal_stdio_status_t (*flush)(OSAL_STDIO *stdio);
 ```
 
 # Purpose
 
-Flushes pending output for an OSAL standard I/O stream.
+Flushes pending output for a standard output stream.
 
-# Success
+# Preconditions
 
-- Returns `0` when the stream is successfully flushed.
-- Makes pending buffered output visible according to the backend behavior.
+- `stdio` must be a valid standard output or standard error handle from a
+  compatible backend.
+- Follow the module's concurrency contract.
 
-# Failure
+# Behavior
 
-- Returns a non-zero value if the flush operation fails.
-- Backend error state can be queried through the compatible `error` operation.
+- May block.
+- Transfers pending buffered output to the underlying destination according
+  to the backend behavior.
+
+# Result
+
+- Returns `OSAL_STDIO_STATUS_OK` on success, including when no output needs to
+  be transferred.
+- Returns the detected failure status otherwise.
+- Does not roll back output already transferred.
 
 # Ownership
 
-- Ownership of `stdio` is not transferred.
+- Ownership of `stdio` is not transferred. The stream is not closed.
+
+# Notes
+
+- Successful flushing does not guarantee durable storage on a physical device.

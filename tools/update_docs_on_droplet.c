@@ -29,7 +29,8 @@ int main(int argc, char **argv)
             usage,
             1,
             sizeof(usage) - 1,
-            stdio_ops->get_stderr()
+            stdio_ops->get_stderr(),
+            NULL
         );
         (void)stdio_ops->flush(stdio_ops->get_stderr());
         return 1;
@@ -48,7 +49,8 @@ int main(int argc, char **argv)
             msg,
             1,
             sizeof(msg) - 1,
-            stdio_ops->get_stderr()
+            stdio_ops->get_stderr(),
+            NULL
         );
         (void)stdio_ops->flush(stdio_ops->get_stderr());
         return 1;

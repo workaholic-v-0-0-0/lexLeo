@@ -30,6 +30,8 @@ typedef enum {
 	/** End-of-stream was reached. */
 	STREAM_STATUS_EOF,
 
+	STREAM_STATUS_WOULD_BLOCK,
+
 	/** A caller-supplied argument was invalid. */
 	STREAM_STATUS_INVALID,
 

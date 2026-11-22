@@ -24,6 +24,21 @@
 
 #include "policy/lexleo_assert.h"
 
+static stream_status_t stream_map_osal_stdio_status(osal_stdio_status_t st)
+{
+	switch (st) {
+		case OSAL_STDIO_STATUS_OK: return STREAM_STATUS_OK;
+		case OSAL_STDIO_STATUS_EOF: return STREAM_STATUS_EOF;
+		case OSAL_STDIO_STATUS_WOULD_BLOCK: return STREAM_STATUS_WOULD_BLOCK;
+		case OSAL_STDIO_STATUS_INVALID: return STREAM_STATUS_INVALID;
+		case OSAL_STDIO_STATUS_IO_ERROR: return STREAM_STATUS_IO_ERROR;
+		default: {
+			LEXLEO_ASSERT(false);
+			return STREAM_STATUS_IO_ERROR;
+		}
+	}
+}
+
 static size_t stdio_stream_read(
 	void *backend,
 	void *buf,
@@ -41,8 +56,6 @@ static size_t stdio_stream_read(
 		   s->stdio
 		&& s->stdio_ops
 		&& s->stdio_ops->get_stdin
-		&& s->stdio_ops->error
-		&& s->stdio_ops->eof
 	);
 
 	if (s->stdio != s->stdio_ops->get_stdin()) {
@@ -57,14 +70,10 @@ static size_t stdio_stream_read(
 
 	LEXLEO_ASSERT(s->stdio_ops->read);
 
-	size_t ret = s->stdio_ops->read(buf, 1, n, s->stdio);
-
-	if (s->stdio_ops->error(s->stdio)) {
-		if (st) *st = STREAM_STATUS_IO_ERROR;
-	} else if (s->stdio_ops->eof(s->stdio)) {
-		if (st) *st = STREAM_STATUS_EOF;
-	} else {
-		if (st) *st = STREAM_STATUS_OK;
+	osal_stdio_status_t stdio_read_st = OSAL_STDIO_STATUS_OK;
+	size_t ret = s->stdio_ops->read(buf, 1, n, s->stdio, &stdio_read_st);
+	if (st) {
+		*st = stream_map_osal_stdio_status(stdio_read_st);
 	}
 
 	return ret;
@@ -87,7 +96,6 @@ static size_t stdio_stream_write(
 		   s->stdio
 		&& s->stdio_ops
 		&& s->stdio_ops->get_stdin
-		&& s->stdio_ops->error
 	);
 
 	if (s->stdio == s->stdio_ops->get_stdin()) {
@@ -102,12 +110,10 @@ static size_t stdio_stream_write(
 
 	LEXLEO_ASSERT(s->stdio_ops->write);
 
-	size_t ret = s->stdio_ops->write(buf, 1, n, s->stdio);
-
-	if (s->stdio_ops->error(s->stdio)) {
-		if (st) *st = STREAM_STATUS_IO_ERROR;
-	} else {
-		if (st) *st = STREAM_STATUS_OK;
+	osal_stdio_status_t stdio_write_st = OSAL_STDIO_STATUS_OK;
+	size_t ret = s->stdio_ops->write(buf, 1, n, s->stdio, &stdio_write_st);
+	if (st) {
+		*st = stream_map_osal_stdio_status(stdio_write_st);
 	}
 
 	return ret;

@@ -1,4 +1,4 @@
-@page specifications_osal_stdio_get_stdin osal_stdio_ops_t::get_stdin() specifications
+@page specifications_osal_stdio_get_stdin osal_stdio_ops_t::get_stdin specifications
 
 # Signature
 
@@ -12,9 +12,10 @@ Returns the default OSAL handle for the process standard input stream.
 
 # Success
 
-- Returns a non-NULL `OSAL_STDIO *`.
-- The returned handle represents the process standard input stream.
-- The returned handle can be passed to compatible `osal_stdio_ops_t` stream operations.
+- Returns a non-NULL handle representing the process standard input stream.
+- Repeated calls return the same handle, valid for the process lifetime.
+- Obtaining the handle does not prepare input. `read()` may be used
+  without preparation; `try_read_byte()` requires preparation.
 
 # Failure
 
@@ -22,5 +23,6 @@ Returns the default OSAL handle for the process standard input stream.
 
 # Ownership
 
-- Ownership of the returned stream handle is not transferred to the caller.
-- The caller must not destroy or modify the returned stream handle directly.
+- Ownership is not transferred. The caller must not destroy or modify the
+  handle directly or close the underlying standard stream.
+- Use the handle only with compatible operations.

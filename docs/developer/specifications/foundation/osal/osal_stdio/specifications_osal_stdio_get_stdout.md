@@ -12,9 +12,9 @@ Returns the default OSAL handle for the process standard output stream.
 
 # Success
 
-- Returns a non-NULL `OSAL_STDIO *`.
-- The returned handle represents the process standard output stream.
-- The returned handle can be passed to compatible `osal_stdio_ops_t` stream operations.
+- Returns a non-NULL handle representing the process standard output stream.
+- Repeated calls return the same handle, valid for the process lifetime.
+- The handle supports `write()` and `flush()`.
 
 # Failure
 
@@ -22,5 +22,6 @@ Returns the default OSAL handle for the process standard output stream.
 
 # Ownership
 
-- Ownership of the returned stream handle is not transferred to the caller.
-- The caller must not destroy or modify the returned stream handle directly.
+- Ownership is not transferred. The caller must not destroy or modify the
+  handle directly or close the underlying standard stream.
+- Use the handle only with compatible operations.

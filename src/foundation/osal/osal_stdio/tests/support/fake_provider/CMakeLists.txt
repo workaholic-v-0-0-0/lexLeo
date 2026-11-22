@@ -16,5 +16,6 @@ target_include_directories(
 target_link_libraries(
     osal_stdio_fake_provider
     PUBLIC
+        osal_stdio_api
         fake_stdio
 )

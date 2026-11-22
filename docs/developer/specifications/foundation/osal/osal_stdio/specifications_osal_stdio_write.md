@@ -7,27 +7,42 @@ size_t (*write)(
     const void *ptr,
     size_t size,
     size_t nmemb,
-    OSAL_STDIO *stdio);
+    OSAL_STDIO *stdio,
+    osal_stdio_status_t *st);
 ```
 
 # Purpose
 
-Writes data from a caller-provided buffer to an OSAL standard I/O stream.
+Writes up to `nmemb` elements of `size` bytes to a standard output stream.
 
-# Success
+# Preconditions
 
-- Returns the number of complete elements written.
-- Writes at most `nmemb` elements of `size` bytes each.
-- Reads the bytes to write from `ptr`.
-- Advances the stream write position according to the backend behavior.
+- `stdio` must be a valid standard output or standard error handle from a
+  compatible backend.
+- `ptr` must be non-NULL, including for a zero-length request.
+- For a nonzero request, `size * nmemb` must be representable as `size_t`,
+  and `ptr` must designate at least that many readable bytes.
+- `st` may be NULL; otherwise it must designate writable status storage.
+- Follow the module's concurrency contract.
 
-# Failure
+# Behavior
 
-- Returns a value smaller than `nmemb` if fewer complete elements can be written.
-- Returns `0` if no complete element can be written.
-- Backend error state can be queried through the compatible `error` operation.
+- May block.
+- Clears the underlying stream's previous error and EOF indicators before
+  attempting the write and reports the status of this operation.
+- If `size == 0` or `nmemb == 0`, writes nothing, returns `0`, and reports
+  `OSAL_STDIO_STATUS_OK` when `st` is non-NULL.
+- Output may remain buffered until a later flush.
+
+# Result
+
+- Returns the number of complete elements written, between `0` and `nmemb`.
+- When `st` is non-NULL, reports `OK` or the detected failure status.
+- On failure, preserves the count of complete elements already written.
+  Output already transferred is not rolled back.
+- The return value counts elements, not bytes, unless `size == 1`.
 
 # Ownership
 
-- Ownership of `ptr` is not transferred.
-- Ownership of `stdio` is not transferred.
+- Ownership of the handle, buffer, and optional status storage is not
+  transferred.
