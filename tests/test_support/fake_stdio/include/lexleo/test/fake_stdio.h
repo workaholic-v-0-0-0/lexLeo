@@ -42,7 +42,9 @@ typedef struct fake_stdio_t
 
 	/* cfg */
 
-	int next_error_ret;
+	osal_stdio_status_t next_read_st;
+	osal_stdio_status_t next_try_read_st;
+	osal_stdio_status_t next_flush_st;
 	int next_flush_ret;
 	bool end_of_input_has_been_signaled;
 
@@ -53,12 +55,21 @@ typedef struct fake_stdio_t
 	size_t last_read_size;
 	size_t last_read_nmemb;
 	OSAL_STDIO *last_read_stdio;
+	osal_stdio_status_t *last_read_st;
+
+	size_t try_read_call_count;
+	void *last_try_read_ptr;
+	size_t last_try_read_size;
+	size_t last_try_read_nmemb;
+	OSAL_STDIO *last_try_read_stdio;
+	osal_stdio_status_t *last_try_read_st;
 
 	size_t write_call_count;
 	const void *last_write_ptr;
 	size_t last_write_size;
 	size_t last_write_nmemb;
 	OSAL_STDIO *last_write_stdio;
+	osal_stdio_status_t *last_write_st;
 
 	size_t flush_call_count;
 	OSAL_STDIO *last_flush_stdio;
@@ -117,17 +128,24 @@ size_t fake_stdio_read(
 	void *ptr,
 	size_t size,
 	size_t nmemb,
-	OSAL_STDIO *stdio);
+	OSAL_STDIO *stdio,
+	osal_stdio_status_t *st);
+
+size_t fake_stdio_try_read(
+	void *ptr,
+	size_t size,
+	size_t nmemb,
+	OSAL_STDIO *stdio,
+	osal_stdio_status_t *st);
 
 size_t fake_stdio_write(
 	const void *ptr,
 	size_t size,
 	size_t nmemb,
-	OSAL_STDIO *stdio);
+	OSAL_STDIO *stdio,
+	osal_stdio_status_t *st);
 
 int fake_stdio_flush(OSAL_STDIO *stdio);
-int fake_stdio_error(OSAL_STDIO *stdio);
-int fake_stdio_eof(OSAL_STDIO *stdio);
 
 #ifdef __cplusplus
 }

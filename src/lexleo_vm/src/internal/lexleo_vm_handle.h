@@ -87,7 +87,7 @@ struct lexleo_vm_t {
 	//lexleo_vm_cpu_t cpu;
 };
 
-#define LEXLEO_VM_RESET_ADDRESS 0xFFFFFFE0
+#define LEXLEO_VM_RESET_ADDRESS 0xFFFFFFF0
 #define LEXLEO_VM_ISR_ADDRESS 0xFFFFFFE0
 
 // write a driver for vm_in and vm_out

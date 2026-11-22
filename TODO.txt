@@ -1,6 +1,16 @@
 <here> add stream_try_read(), a non-blocking read operation;
        extend stream statuses with STREAM_STATUS_WOULD_BLOCK;
-       implement the required adapter and OSAL support
+       implement the required adapter and OSAL support ;
+       in order to do it:
+       - adjust osal_stdio (<here> src and include without doc done)
+       - adjust stream
+reactivate what has been deactivated for this migration:
+ - #add_subdirectory(fake_stdio)
+ - #add_subdirectory(fake_provider)
+ - #add_subdirectory(osal_stdio_doubled)
+ - #add_subdirectory(unit) (in stream/adapters/stdio_stream/tests/)
+ - #add_subdirectory(unit) (in lexleo_vm)
+ - #add_subdirectory(unit) (in lexleo_app)
 <here> then resume lexleo_vm development to support lexleo_app_run()
 
 draft:

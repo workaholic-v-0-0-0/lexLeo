@@ -43,10 +43,9 @@ static void test_osal_stdio_default_ops(void **state)
 	assert_non_null(ret->get_stdout);
 	assert_non_null(ret->get_stderr);
 	assert_non_null(ret->read);
+	assert_non_null(ret->try_read_byte);
 	assert_non_null(ret->write);
 	assert_non_null(ret->flush);
-	assert_non_null(ret->error);
-	assert_non_null(ret->eof);
 }
 
 /**

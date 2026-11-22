@@ -7,25 +7,42 @@ size_t (*write)(
     const void *ptr,
     size_t size,
     size_t nmemb,
-    OSAL_STDIO *stdio);
+    OSAL_STDIO *stdio,
+    osal_stdio_status_t *st);
 ```
 
 # Purpose
 
-Writes data from a caller-provided buffer to an OSAL standard I/O stream.
+Writes data from a caller-provided buffer to an OSAL standard I/O stream and
+reports the status of this operation.
+
+# Preconditions
+
+- `ptr != NULL`, including for a zero-length request.
+- `stdio` must designate a valid standard I/O handle supporting output.
+- `st != NULL` and must point to writable status storage.
+- For a nonzero request, `ptr` must designate a readable buffer large
+  enough to supply `nmemb` elements of `size` bytes each.
+
+# Behavior
+
+- Clears the underlying stream's previous error and end-of-file indicators
+  before attempting the write.
+- Reports errors encountered during this operation through `*st`.
+- May block.
 
 # Success
 
+- Sets `*st` to `OSAL_STDIO_STATUS_OK`.
 - Returns the number of complete elements written.
 - Writes at most `nmemb` elements of `size` bytes each.
 - Reads the bytes to write from `ptr`.
-- Advances the stream write position according to the backend behavior.
+- If `size == 0` or `nmemb == 0`, writes nothing and returns `0`.
 
 # Failure
 
-- Returns a value smaller than `nmemb` if fewer complete elements can be written.
-- Returns `0` if no complete element can be written.
-- Backend error state can be queried through the compatible `error` operation.
+- Sets `*st` to the status corresponding to the detected error.
+- Returns the number of complete elements written, which may be zero.
 
 # Ownership
 

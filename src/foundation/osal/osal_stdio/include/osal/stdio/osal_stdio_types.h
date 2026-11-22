@@ -15,4 +15,26 @@ typedef struct OSAL_STDIO OSAL_STDIO;
 
 typedef struct osal_stdio_ops_t osal_stdio_ops_t;
 
+/**
+ * @brief Portable status codes for low-level OSAL standard stream operations.
+ */
+typedef enum osal_stdio_status_t {
+
+	/** Operation completed successfully. */
+	OSAL_STDIO_STATUS_OK = 0,
+
+	/** End of input was encountered. */
+	OSAL_STDIO_STATUS_EOF,
+
+	/** The operation could not complete without blocking. */
+	OSAL_STDIO_STATUS_WOULD_BLOCK,
+
+	/** An argument is invalid. */
+	OSAL_STDIO_STATUS_INVALID,
+
+	/** An input/output operation failed. */
+	OSAL_STDIO_STATUS_IO_ERROR
+
+} osal_stdio_status_t;
+
 #endif /* LEXLEO_OSAL_STDIO_TYPES_H */
