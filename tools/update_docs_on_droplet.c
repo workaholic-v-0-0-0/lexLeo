@@ -56,6 +56,19 @@ int main(int argc, char **argv)
         return 1;
     }
 
+	char *ssh_argv[] = {
+    	"ssh",
+		"root@64.23.187.50",
+		"rm -rf -- /var/www/html/lexleo"
+		" && mkdir -p -- /var/www/html/lexleo",
+		NULL
+	};
+
+	ret = osal_spawn("ssh", ssh_argv);
+	if (ret != 0) {
+		return ret;
+	}
+
     {
         char *scp_argv[] = {
             "scp",

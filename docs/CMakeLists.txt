@@ -147,22 +147,27 @@ add_dependencies(
 # DOXYGEN STATIC DOCUMENTATION GENERATION
 #------------------------------------------------------------------------------
 
-# Create a custom target to generate API documentation using Doxygen.
-add_custom_target(docs
-    COMMAND ${DOXYGEN_EXECUTABLE} ${DOXYGEN_CONFIG}
-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+add_custom_target(
+    docs
+    COMMAND "${CMAKE_COMMAND}" -E rm -rf
+    "${CMAKE_BINARY_DIR}/docs/html"
+    COMMAND "${DOXYGEN_EXECUTABLE}" "${DOXYGEN_CONFIG}"
+    WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
     COMMENT "Generating static documentation pages with Doxygen"
     VERBATIM
 )
 add_dependencies(docs generate_project_tree_dox)
 
-# copy doc in sources directory
+# Copy freshly generated documentation into the source directory.
 add_custom_target(
     copy_doc_into_sources_directory
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_BINARY_DIR}/docs/html
-    ${CMAKE_SOURCE_DIR}/site
-    COMMENT "Copying documentation from build to source directory."
+    COMMAND "${CMAKE_COMMAND}" -E rm -rf
+    "${CMAKE_SOURCE_DIR}/site"
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory
+    "${CMAKE_BINARY_DIR}/docs/html/"
+    "${CMAKE_SOURCE_DIR}/site"
+    COMMENT "Replacing documentation in the source directory."
+    VERBATIM
 )
 add_dependencies(copy_doc_into_sources_directory docs)
 
@@ -172,6 +177,7 @@ add_custom_target(open_doc
     COMMAND $<TARGET_FILE:open_doc_executable> "${CMAKE_BINARY_DIR}/docs/html/index.html"
     DEPENDS docs
     COMMENT "Opening documentation via Firefox."
+    VERBATIM
 )
 
 # update documentation on droplet
@@ -180,4 +186,5 @@ add_custom_target(update_docs_on_droplet
     COMMAND $<TARGET_FILE:update_docs_on_droplet_executable> "${CMAKE_BINARY_DIR}"
     DEPENDS docs
     COMMENT "Updating documentation on droplet."
+    VERBATIM
 )
