@@ -1,41 +1,26 @@
 # LexLeo
 
-LexLeo is a modular interpreter project written in C.
+This project aims to:
 
-It explores the design and implementation of a Lisp-inspired language
-while placing strong emphasis on software architecture, testability,
-and professional engineering practices.
+- Develop **a low-level virtual machine** that simulates CPU execution, memory
+  accesses, and interactions with peripherals, without reproducing electrical
+  signals or hardware transaction timing.
+- Define **LexLeoAssembly**, an assembly language providing a symbolic
+  representation of the virtual CPU's machine language.
+- Develop **an assembler and a linker** to translate LexLeoAssembly into object
+  files and build programs for the VM, using Flex and Bison for the assembler's
+  lexical and syntax analyzers.
+- Write **firmware for ROM** that boots the machine by loading and executing
+  a bootloader from the virtual disk, following the project's disk format.
+- Write **a bootloader and a kernel**, stored on the virtual disk, with a limited
+  set of POSIX-inspired services provided by the kernel.
+- Define **LexLeo**, a higher-level language inspired by C, offering additional
+  abstractions over LexLeoAssembly.
+- Develop **a compiler from LexLeo to LexLeoAssembly**, using Flex and Bison for
+  its lexical and syntax analyzers. Its output will be processed by the
+  assembler and linker.
 
 📘 Full documentation: https://caltuli.online/lexleo
-
----
-
-## Overview
-
-LexLeo implements:
-
-- lexical analysis and parsing,
-- abstract syntax trees (AST),
-- environment-based evaluation,
-- runtime value representation,
-- structured memory management.
-
-The project prioritizes clarity, architectural discipline, and correctness
-over feature breadth.
-
----
-
-## Engineering Focus
-
-LexLeo emphasizes:
-
-- modular architecture with explicit boundaries,
-- dependency injection,
-- composition-root separation,
-- handle-based state management,
-- test-driven development on the primary development platform,
-- memory abstraction through an OSAL layer,
-- automated documentation with Doxygen on supported platforms.
 
 ---
 
@@ -70,7 +55,7 @@ https://caltuli.online/lexleo/user_guide.html#installation
 - C compiler:
     - GCC or Clang on Linux/macOS
     - MSVC on Windows
-- CMake ≥ 3.x
+- CMake ≥ 3.27
 - Flex and Bison for parser generation
 - NSIS on Windows, only if generating the Windows installer
 

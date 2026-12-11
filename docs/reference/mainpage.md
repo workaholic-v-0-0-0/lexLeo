@@ -1,4 +1,9 @@
-LexLeo is a modular C project for building a language interpreter using test-driven development.
+LexLeo is a portable systems programming and compiler construction project
+written in C. It aims to develop a low-level virtual machine, an assembly
+language and toolchain, firmware, a kernel, and a compiler for a C-inspired
+language. Development follows a test-driven approach, with an architecture that
+allows every dependency to be replaced by a test double so that each unit can
+be tested in isolation.
 
 **Status:** Early development
 
