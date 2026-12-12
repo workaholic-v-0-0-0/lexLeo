@@ -23,6 +23,7 @@
 #include "osal/mem/osal_mem.h"
 
 #include "policy/lexleo_assert.h"
+#include "policy/lexleo_panic.h"
 
 static stream_status_t stream_map_osal_stdio_status(osal_stdio_status_t st)
 {
@@ -77,6 +78,31 @@ static size_t stdio_stream_read(
 	}
 
 	return ret;
+}
+
+static stream_status_t stdio_stream_try_read_byte(void *backend, uint8_t *out)
+{
+	if (!backend || !out) {
+		return STREAM_STATUS_INVALID;
+	}
+
+	stdio_stream_t *s = (stdio_stream_t *)backend;
+
+	LEXLEO_ASSERT(
+		   s->stdio
+		&& s->stdio_ops
+		&& s->stdio_ops->get_stdin
+		&& s->stdio_ops->try_read_byte
+	);
+
+	if (s->stdio != s->stdio_ops->get_stdin()) {
+		return STREAM_STATUS_IO_ERROR;
+	}
+
+	return
+		stream_map_osal_stdio_status(
+			s->stdio_ops->try_read_byte(out, s->stdio)
+		);
 }
 
 static size_t stdio_stream_write(
@@ -137,7 +163,7 @@ static stream_status_t stdio_stream_flush(void *backend)
 
 	LEXLEO_ASSERT(s->stdio_ops->flush);
 
-	if (s->stdio_ops->flush(s->stdio) != 0)
+	if (s->stdio_ops->flush(s->stdio) != OSAL_STDIO_STATUS_OK)
 		return STREAM_STATUS_IO_ERROR;
 
 	return STREAM_STATUS_OK;
@@ -145,12 +171,29 @@ static stream_status_t stdio_stream_flush(void *backend)
 
 static stream_status_t stdio_stream_close(void *backend)
 {
-	if (!backend)
+	if (!backend) {
 		return STREAM_STATUS_INVALID;
+	}
 
 	stdio_stream_t *stdio_stream = (stdio_stream_t *)backend;
 
-	LEXLEO_ASSERT(stdio_stream->mem_ops && stdio_stream->mem_ops->free);
+	LEXLEO_ASSERT(
+		   stdio_stream->stdio_ops
+		&& stdio_stream->stdio_ops->get_stdin
+		&& stdio_stream->stdio_ops->restore_input
+		&& stdio_stream->mem_ops
+		&& stdio_stream->mem_ops->free
+	);
+
+	if (
+		   stdio_stream->stdio
+		&& stdio_stream->stdio == stdio_stream->stdio_ops->get_stdin()
+		&& stdio_stream->stdio_ops->restore_input(stdio_stream->stdio)
+			!=
+			OSAL_STDIO_STATUS_OK
+	) {
+		return STREAM_STATUS_IO_ERROR;
+	}
 
 	stdio_stream->mem_ops->free(stdio_stream);
 	return STREAM_STATUS_OK;
@@ -158,6 +201,7 @@ static stream_status_t stdio_stream_close(void *backend)
 
 static const stream_vtbl_t g_stdio_stream_vtbl = {
 	.read = stdio_stream_read,
+	.try_read_byte = stdio_stream_try_read_byte,
 	.write = stdio_stream_write,
 	.flush = stdio_stream_flush,
 	.close = stdio_stream_close
@@ -189,7 +233,7 @@ stdio_stream_status_t stdio_stream_create(
 	stdio_stream_t **out,
 	const stdio_stream_env_t *env
 ) {
-	LEXLEO_ASSERT(env && env->mem_ops && env->mem_ops->calloc);
+	LEXLEO_ASSERT(out && env && env->mem_ops && env->mem_ops->calloc);
 
 	stdio_stream_t *tmp = env->mem_ops->calloc(1, sizeof(*tmp));
 	if (!tmp) {
@@ -213,10 +257,10 @@ stdio_stream_status_t stdio_stream_complete_default_init(
 	LEXLEO_ASSERT(
 		   stdio_stream
 		&& stdio_stream->stdio_ops
-		&& stdio_stream->stdio_ops
 		&& stdio_stream->stdio_ops->get_stdin
 		&& stdio_stream->stdio_ops->get_stdout
 		&& stdio_stream->stdio_ops->get_stderr
+		&& stdio_stream->stdio_ops->prepare_input
 		&& cfg
 		&& args
 		&& (
@@ -231,17 +275,30 @@ stdio_stream_status_t stdio_stream_complete_default_init(
 	}
 
 	switch (args->kind) {
-		case STREAM_STANDARD_STREAM_KIND_STDIN:
-			stdio_stream->stdio = stdio_stream->stdio_ops->get_stdin();
+		case STREAM_STANDARD_STREAM_KIND_STDIN: {
+			OSAL_STDIO *stdio = stdio_stream->stdio_ops->get_stdin();
+
+			if (
+				stdio_stream->stdio_ops->prepare_input(stdio)
+				!= OSAL_STDIO_STATUS_OK
+			) {
+				return STDIO_STREAM_STATUS_IO_ERROR;
+			}
+
+			stdio_stream->stdio = stdio;
 			break;
-		case STREAM_STANDARD_STREAM_KIND_STDOUT:
+		}
+		case STREAM_STANDARD_STREAM_KIND_STDOUT: {
 			stdio_stream->stdio = stdio_stream->stdio_ops->get_stdout();
 			break;
-		case STREAM_STANDARD_STREAM_KIND_STDERR:
+		}
+		case STREAM_STANDARD_STREAM_KIND_STDERR: {
 			stdio_stream->stdio = stdio_stream->stdio_ops->get_stderr();
 			break;
-		default:
+		}
+		default: {
 			LEXLEO_ASSERT(false);
+		}
 	}
 
 	return STDIO_STREAM_STATUS_OK;
@@ -266,7 +323,9 @@ stdio_stream_status_t stdio_stream_create_init(
 	};
 	ret = stdio_stream_complete_default_init(tmp, cfg, &args);
 	if (ret != STDIO_STREAM_STATUS_OK) {
-		stdio_stream_vtbl()->close(tmp);
+		if (stdio_stream_vtbl()->close(tmp) != STREAM_STATUS_OK) {
+			lexleo_panic("Failed to close stream backend.");
+		}
 		return ret;
 	}
 
@@ -280,7 +339,11 @@ static stream_status_t stdio_stream_status_to_stream_status(
 	switch (status) {
 		case STDIO_STREAM_STATUS_OK: return STREAM_STATUS_OK;
 		case STDIO_STREAM_STATUS_OOM: return STREAM_STATUS_OOM;
-		default: return STREAM_STATUS_IO_ERROR;
+		case STDIO_STREAM_STATUS_IO_ERROR: return STREAM_STATUS_IO_ERROR;
+		default: {
+			LEXLEO_ASSERT(false);
+			return STREAM_STATUS_IO_ERROR;
+		}
 	}
 }
 
@@ -318,7 +381,9 @@ static stream_status_t stdio_stream_ctor(
 			stream_standard_stream_creator_args
 		);
 	if (stdio_stream_st != STDIO_STREAM_STATUS_OK) {
-		stdio_stream_vtbl()->close(tmp);
+		if (stdio_stream_vtbl()->close(tmp) != STREAM_STATUS_OK) {
+			lexleo_panic("Failed to close stream backend.");
+		}
 		return stdio_stream_status_to_stream_status(stdio_stream_st);
 	}
 

@@ -30,6 +30,7 @@ typedef enum {
 	/** End-of-stream was reached. */
 	STREAM_STATUS_EOF,
 
+	/** The operation could not complete without blocking. */
 	STREAM_STATUS_WOULD_BLOCK,
 
 	/** A caller-supplied argument was invalid. */
@@ -45,7 +46,7 @@ typedef enum {
 	STREAM_STATUS_IO_ERROR,
 
 	/** Memory allocation failed. */
-	STREAM_STATUS_OOM
+	STREAM_STATUS_OOM,
 
 } stream_status_t;
 

@@ -98,6 +98,30 @@ static size_t fs_stream_read(
 	return ret;
 }
 
+static stream_status_t fs_stream_try_read_byte(
+	void *backend,
+	uint8_t *out)
+{
+	if (!backend || !out) {
+		return STREAM_STATUS_INVALID;
+	}
+
+	uint8_t byte;
+	stream_status_t st;
+	size_t n = fs_stream_read(backend, &byte, 1, &st);
+
+	if (st != STREAM_STATUS_OK) {
+		return st;
+	}
+
+	if (n != 1) {
+		return STREAM_STATUS_IO_ERROR;
+	}
+
+	*out = byte;
+	return STREAM_STATUS_OK;
+}
+
 static size_t fs_stream_write(
 	void *backend,
 	const void *buf,
@@ -182,6 +206,7 @@ static stream_status_t fs_stream_close(
 
 static const stream_vtbl_t g_fs_stream_vtbl = {
 	.read = fs_stream_read,
+	.try_read_byte = fs_stream_try_read_byte,
 	.write = fs_stream_write,
 	.flush = fs_stream_flush,
 	.close = fs_stream_close

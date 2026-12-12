@@ -52,6 +52,7 @@ target_link_libraries(
         osal_str
         lexleo_policy_headers
         lexleo_assert
+    lexleo_panic
 )
 
 file(

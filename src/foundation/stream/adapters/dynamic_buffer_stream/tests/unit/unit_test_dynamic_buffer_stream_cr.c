@@ -49,6 +49,7 @@ static void test_dynamic_buffer_stream_vtbl(void **state) {
 	// ASSERT
 	assert_non_null(ret);
 	assert_non_null(ret->read);
+	assert_non_null(ret->try_read_byte);
 	assert_non_null(ret->write);
 	assert_non_null(ret->flush);
 	assert_non_null(ret->close);

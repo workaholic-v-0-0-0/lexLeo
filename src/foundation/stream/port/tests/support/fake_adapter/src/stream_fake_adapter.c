@@ -27,19 +27,24 @@ void stream_fake_adapter_init_backend(stream_fake_adapter_backend_t *b)
 	b->next_read_st = STREAM_STATUS_INVALID;
 	b->next_write_st = STREAM_STATUS_INVALID;
 	b->next_read_ret = (size_t)-1;
+	b->next_try_read_byte_ret = STREAM_STATUS_INVALID;
+	b->next_try_read_byte_out = 0;
 	b->next_write_ret = (size_t)-1;
 	b->next_flush_ret = STREAM_STATUS_INVALID;
 	b->next_close_ret = STREAM_STATUS_OK;
 
 	b->read_call_count = 0;
+	b->try_read_byte_call_count = 0;
     b->write_call_count = 0;
     b->flush_call_count = 0;
     b->close_call_count = 0;
     b->last_read_buf = NULL;
+	b->last_try_read_byte_out = NULL;
     b->last_write_buf = NULL;
     b->last_read_n = (size_t)-1;
     b->last_write_n = (size_t)-1;
 	b->last_read_backend = NULL;
+	b->last_try_read_byte_backend = NULL;
 	b->last_write_backend = NULL;
 	b->last_flush_backend = NULL;
 	b->last_close_backend = NULL;
@@ -65,6 +70,26 @@ static size_t stream_fake_adapter_read(
 
     if (st) *st = b->next_read_st;
     return b->next_read_ret;
+}
+
+static stream_status_t stream_fake_adapter_try_read_byte(
+	void *backend,
+	uint8_t *out
+) {
+	stream_fake_adapter_backend_t *b = (stream_fake_adapter_backend_t *)backend;
+	assert_non_null(b);
+
+	b->try_read_byte_call_count++;
+
+	b->last_try_read_byte_backend = backend;
+	b->last_try_read_byte_out = out;
+
+	if (b->next_try_read_byte_ret == STREAM_STATUS_OK) {
+		assert_non_null(out);
+		*out = b->next_try_read_byte_out;
+	}
+
+	return b->next_try_read_byte_ret;
 }
 
 static size_t stream_fake_adapter_write(
@@ -113,6 +138,7 @@ static stream_status_t stream_fake_adapter_close(void *backend)
 
 const stream_vtbl_t stream_fake_adapter_vtbl = {
     .read = stream_fake_adapter_read,
+	.try_read_byte = stream_fake_adapter_try_read_byte,
     .write = stream_fake_adapter_write,
     .flush = stream_fake_adapter_flush,
     .close = stream_fake_adapter_close

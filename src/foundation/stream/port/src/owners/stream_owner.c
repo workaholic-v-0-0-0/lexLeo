@@ -25,6 +25,7 @@
 #include "osal/str/osal_str.h"
 
 #include "policy/lexleo_assert.h"
+#include "policy/lexleo_panic.h"
 
 void stream_destroy(stream_t **s)
 {
@@ -42,7 +43,9 @@ void stream_destroy(stream_t **s)
 	);
 
 	if (stream->backend) {
-		(void)stream->vtbl->close(stream->backend);
+		if (stream->vtbl->close(stream->backend) != STREAM_STATUS_OK) {
+			lexleo_panic("Failed to close stream backend.");
+		}
 	}
 
 	stream->mem->free(stream);
@@ -155,7 +158,9 @@ stream_factory_status_t stream_factory_create_stream(
 			&tmp
 		);
 	if (st != STREAM_STATUS_OK) {
-		(void)adapter_provider->vtbl->close(backend);
+		if (adapter_provider->vtbl->close(backend) != STREAM_STATUS_OK) {
+			lexleo_panic("Failed to close stream backend.");
+		}
 		return stream_status_to_stream_factory_status(st);
 	}
 	LEXLEO_ASSERT(tmp);

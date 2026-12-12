@@ -69,7 +69,8 @@ typedef struct stdio_stream_env_t {
  */
 typedef enum {
 	STDIO_STREAM_STATUS_OK = 0,
-	STDIO_STREAM_STATUS_OOM
+	STDIO_STREAM_STATUS_OOM,
+	STDIO_STREAM_STATUS_IO_ERROR
 } stdio_stream_status_t;
 
 #ifdef __cplusplus

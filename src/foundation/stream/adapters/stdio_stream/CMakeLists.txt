@@ -23,6 +23,7 @@ target_link_libraries(
         osal_mem
     PRIVATE
         lexleo_assert
+        lexleo_panic
 )
 
 if (BUILD_TESTING)

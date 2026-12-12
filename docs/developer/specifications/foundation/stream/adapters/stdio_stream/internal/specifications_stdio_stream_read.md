@@ -52,7 +52,7 @@ See:
   read operation.
 - After the delegated read operation:
     - if the underlying standard stream reports an error, stores
-      `STREAM_STATUS_IO_ERROR` in `*st`, when `st != NULL`;
+      `stdio_stream->stdio_ops->get_stdin` in `*st`, when `st != NULL`;
     - otherwise, if the underlying standard stream reports that end-of-input
       has been encountered, stores `STREAM_STATUS_EOF` in `*st`, when
       `st != NULL`;

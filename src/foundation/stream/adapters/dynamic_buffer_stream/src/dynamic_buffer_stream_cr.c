@@ -75,6 +75,23 @@ static size_t dynamic_buffer_stream_read(
 	return ret;
 }
 
+static stream_status_t dynamic_buffer_stream_try_read_byte(
+	void *backend,
+	uint8_t *out
+) {
+	if (!backend || !out) {
+		return STREAM_STATUS_INVALID;
+	}
+
+	stream_status_t st;
+	size_t n = dynamic_buffer_stream_read(backend, out, 1, &st);
+	LEXLEO_ASSERT(
+		   (n == 1 && st == STREAM_STATUS_OK)
+		|| (n == 0 && st == STREAM_STATUS_EOF)
+	);
+	return st;
+}
+
 static stream_status_t dynamic_buffer_stream_buffer_reserve(
 	dynamic_buffer_stream_t *dbs,
 	size_t cap)
@@ -207,6 +224,7 @@ static stream_status_t dynamic_buffer_stream_close(void *backend)
 
 static const stream_vtbl_t g_dynamic_buffer_stream_vtbl = {
 	.read = dynamic_buffer_stream_read,
+	.try_read_byte = dynamic_buffer_stream_try_read_byte,
 	.write = dynamic_buffer_stream_write,
 	.flush = dynamic_buffer_stream_flush,
 	.close = dynamic_buffer_stream_close
