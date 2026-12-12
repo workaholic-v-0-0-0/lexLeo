@@ -5,6 +5,9 @@
 - migrate and reactivate the tests disabled during this migration:
     - osal_stdio_doubled stream integration tests
     - stdio_stream adapter unit tests
+    - stream integration tests
+    - logger integration tests
+    - logger_default unit tests
     - lexleo_vm unit tests
     - lexleo_app unit tests
     - lexleo_app no_double integration tests

@@ -47,6 +47,12 @@ typedef struct stream_fake_adapter_backend_t {
 	/** Value returned by the next read operation. */
 	size_t next_read_ret;
 
+	/** Value returned by the next try_read_byte operation. */
+	stream_status_t next_try_read_byte_ret;
+
+	/** Byte produced by the next successful try_read_byte operation. */
+	uint8_t next_try_read_byte_out;
+
 	/** Value returned by the next write operation. */
 	size_t next_write_ret;
 
@@ -58,6 +64,9 @@ typedef struct stream_fake_adapter_backend_t {
 
 	/** Number of read operation calls. */
 	size_t read_call_count;
+
+	/** Number of try_read_byte operation calls. */
+	size_t try_read_byte_call_count;
 
 	/** Number of write operation calls. */
 	size_t write_call_count;
@@ -74,6 +83,9 @@ typedef struct stream_fake_adapter_backend_t {
 	/** Buffer passed to the most recent write operation. */
 	const void *last_write_buf;
 
+	/** Buffer passed to the most recent try_read_byte operation. */
+	uint8_t *last_try_read_byte_out;
+
 	/** Byte count passed to the most recent read operation. */
 	size_t last_read_n;
 
@@ -82,6 +94,9 @@ typedef struct stream_fake_adapter_backend_t {
 
 	/** Backend passed to the most recent read operation. */
 	void *last_read_backend;
+
+	/** Backend passed to the most recent try_read_byte operation. */
+	void *last_try_read_byte_backend;
 
 	/** Backend passed to the most recent write operation. */
 	void *last_write_backend;

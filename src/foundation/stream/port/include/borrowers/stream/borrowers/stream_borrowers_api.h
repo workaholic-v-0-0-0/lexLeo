@@ -40,6 +40,20 @@ extern "C" {
 size_t stream_read(stream_t *s, void *buf, size_t n, stream_status_t *st);
 
 /**
+ * @brief Attempt to read a single byte without waiting for new input.
+ *
+ * @param[in] s Stream handle to read from.
+ * @param[out] out Destination receiving the byte on success.
+ *
+ * @return Operation status, including `STREAM_STATUS_WOULD_BLOCK` if
+ *         no byte can be provided immediately.
+ *
+ * See contract:
+ * - @ref specifications_stream_try_read_byte
+ */
+stream_status_t stream_try_read_byte(stream_t *s, uint8_t *out);
+
+/**
  * @brief Write bytes to a stream.
  *
  * @param[in] s Stream handle to write to.

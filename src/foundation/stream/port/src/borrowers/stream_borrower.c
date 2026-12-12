@@ -39,6 +39,17 @@ size_t stream_read(
     return s->vtbl->read(s->backend, buf, n, st);
 }
 
+stream_status_t stream_try_read_byte(stream_t *s, uint8_t *out)
+{
+	if (!s || !out) {
+		return STREAM_STATUS_INVALID;
+	}
+
+	LEXLEO_ASSERT(s->vtbl && s->vtbl->try_read_byte && s->backend);
+
+	return s->vtbl->try_read_byte(s->backend, out);
+}
+
 size_t stream_write(
 	stream_t *s,
 	const void *buf,

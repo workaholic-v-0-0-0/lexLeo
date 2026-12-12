@@ -39,6 +39,16 @@ typedef size_t (*stream_read_fn_t)(
 	size_t n,
 	stream_status_t *st);
 
+/**
+ * @brief Backend operation attempting to read a single byte without
+ *        waiting for new input.
+ *
+ * @param[in] backend Adapter-owned backend instance bound to the stream.
+ * @param[out] out Destination receiving the byte on success.
+ *
+ * @return Operation status, including `STREAM_STATUS_WOULD_BLOCK` if
+ *         no byte can be provided immediately.
+ */
 typedef stream_status_t (*stream_try_read_byte_fn_t)(
 	void *backend,
 	uint8_t *out);
@@ -92,7 +102,8 @@ typedef struct stream_vtbl_t {
 	/** Backend read operation. Must not be `NULL`. */
 	stream_read_fn_t read;
 
-	//stream_try_read_byte try_read_byte;
+	/** Backend single-byte polling operation. Must not be `NULL`. */
+	stream_try_read_byte_fn_t try_read_byte;
 
 	/** Backend write operation. Must not be `NULL`. */
 	stream_write_fn_t write;

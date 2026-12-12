@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
  * Copyright (C) 2026 Sylvain Labopin
+ * Copyright (C) 2026 Sylvain Labopin
  */
 
 /**
@@ -45,6 +46,7 @@ stream_status_t stream_create(
 		&& env->mem->calloc
 		&& env->vtbl
 		&& env->vtbl->read
+		&& env->vtbl->try_read_byte
 		&& env->vtbl->write
 		&& env->vtbl->flush
 		&& env->vtbl->close
