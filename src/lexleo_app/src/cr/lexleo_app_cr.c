@@ -639,7 +639,6 @@ lexleo_app_cr_status_t lexleo_app_complete_default_init(
 		lexleo_vm_env_t lexleo_vm_env =
 			lexleo_vm_default_env(
 				app->mem_ops,
-				app->stdio_ops,
 				app->file_ops,
 				app->str_ops,
 				app->time_ops,

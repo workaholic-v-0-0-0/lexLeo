@@ -13,6 +13,7 @@
 ## Internal callbacks
 
 - @subpage specifications_stdio_stream_read
+- @subpage specifications_stdio_stream_try_read_byte
 - @subpage specifications_stdio_stream_write
 - @subpage specifications_stdio_stream_flush
 - @subpage specifications_stdio_stream_close

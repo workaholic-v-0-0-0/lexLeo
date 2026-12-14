@@ -20,14 +20,11 @@
 #include "lexleo_vm/borrowers/lexleo_vm_borrowers_types.h"
 
 #include "osal/mem/osal_mem_types.h"
-#include "osal/stdio/osal_stdio_types.h"
 #include "osal/file/osal_file_types.h"
 #include "osal/str/osal_str_types.h"
 #include "osal/time/osal_time_types.h"
 
 #include "stream/common/stream_opaque_type.h"
-#include "stream/common/stream_factory_opaque_type.h"
-#include "stream/owners/stream_creators_api.h"
 
 #include "logger/common/logger_opaque_type.h"
 
@@ -38,14 +35,14 @@ extern "C" {
 typedef struct lexleo_vm_owned_resources_t lexleo_vm_owned_resources_t;
 
 const osal_mem_ops_t *lexleo_vm_get_mem_ops(lexleo_vm_t *vm);
-const osal_stdio_ops_t *lexleo_vm_get_stdio_ops(lexleo_vm_t *vm);
 const osal_file_ops_t *lexleo_vm_get_file_ops(lexleo_vm_t *vm);
 const osal_str_ops_t *lexleo_vm_get_str_ops(lexleo_vm_t *vm);
 const osal_time_ops_t *lexleo_vm_get_time_ops(lexleo_vm_t *vm);
 stream_t *lexleo_vm_get_in(lexleo_vm_t *vm);
 stream_t *lexleo_vm_get_out(lexleo_vm_t *vm);
 logger_t *lexleo_vm_get_logger(lexleo_vm_t *vm);
-lexleo_vm_owned_resources_t *lexleo_vm_get_lexleo_vm_owned_resources(lexleo_vm_t *vm);
+
+/* Additional mutators and assessors */
 
 #ifdef __cplusplus
 }

@@ -13,7 +13,6 @@
  */
 
 #include "internal/lexleo_vm_handle.h"
-#include "internal/lexleo_vm_owned_resources_type.h"
 
 #include "lexleo_vm/tests/lexleo_vm_white_box_tests_access.h"
 
@@ -23,12 +22,6 @@ const osal_mem_ops_t *lexleo_vm_get_mem_ops(lexleo_vm_t *vm)
 {
 	LEXLEO_ASSERT(vm);
 	return vm->mem_ops;
-}
-
-const osal_stdio_ops_t *lexleo_vm_get_stdio_ops(lexleo_vm_t *vm)
-{
-	LEXLEO_ASSERT(vm);
-	return vm->stdio_ops;
 }
 
 const osal_file_ops_t *lexleo_vm_get_file_ops(lexleo_vm_t *vm)

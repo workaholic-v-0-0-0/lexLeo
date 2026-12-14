@@ -19,6 +19,7 @@ target_link_libraries(
     lexleo_vm_white_box_tests_access
     PRIVATE
         lexleo_vm_cr
+        lexleo_vm_ram
         stream_cr
         logger_cr
 )

@@ -1,0 +1,6 @@
+/**
+ * @defgroup lexleo_vm_ram_internal_group lexleo_vm_ram private
+ * @ingroup lexleo_hardware_internal_group
+ *
+ * @brief Private implementation details of the `lexleo_vm_ram` module.
+ */

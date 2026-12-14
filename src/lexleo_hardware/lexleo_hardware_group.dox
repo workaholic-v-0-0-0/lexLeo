@@ -1,0 +1,11 @@
+/** @defgroup lexleo_hardware_group LexLeo hardware
+ *  @ingroup api_reference
+ */
+
+/** @defgroup lexleo_hardware_internal_group LexLeo hardware internals
+ *  @ingroup internal_reference
+ */
+
+/** @defgroup lexleo_hardware_tests_group LexLeo hardware tests
+ *  @ingroup tests_reference
+ */

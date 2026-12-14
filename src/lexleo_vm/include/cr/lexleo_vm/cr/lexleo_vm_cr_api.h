@@ -58,7 +58,6 @@ lexleo_vm_cfg_t lexleo_vm_default_cfg(void);
  */
 lexleo_vm_env_t lexleo_vm_default_env(
 	const osal_mem_ops_t *mem_ops,
-	const osal_stdio_ops_t *stdio_ops,
 	const osal_file_ops_t *file_ops,
 	const osal_str_ops_t *str_ops,
 	const osal_time_ops_t *time_ops,

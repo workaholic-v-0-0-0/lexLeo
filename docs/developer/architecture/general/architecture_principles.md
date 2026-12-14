@@ -423,9 +423,38 @@ Private handle definitions and internal helper declarations remain under
 White-box access implementations may include private headers. Their public
 test headers should expose only the types and operations needed by tests.
 
+## Modules without independent resource lifecycles
+
+Modules whose instances require no independent resource management may
+expose their data representation directly and provide a single API,
+without separate borrower, owner, or Composition Root interfaces.
+
+For example, `lexleo_vm_ram` represents simulated RAM as a fixed-size
+array embedded in the VM handle. Its storage is allocated and released
+as part of the enclosing VM instance.
+
+Such modules do not require:
+
+- opaque handles;
+- separate construction and destruction operations;
+- two-phase initialization;
+- dedicated white-box test access interfaces when their representation
+  is already accessible to tests.
+
+For performance-critical operations, direct function calls may be
+preferred over runtime dispatch through injected operation tables.
+When dependency substitution is required for unit testing, link-time
+substitution may be used instead.
+
+These design choices do not relax the requirements for explicit
+ownership, dependency boundaries, or well-defined operation contracts.
+
 # Build dependencies
 
 Build targets should express the authority boundaries and actual dependencies.
+
+Authority boundaries apply to the interfaces exposed to consumers, not to the
+operations required internally by an implementation.
 
 For a module exposing all three production authorities, the public dependency
 chain may be:

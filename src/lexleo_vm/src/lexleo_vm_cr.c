@@ -17,7 +17,6 @@
  */
 
 #include "internal/lexleo_vm_handle.h"
-#include "internal/lexleo_vm_owned_resources_type.h"
 
 #include "lexleo_vm/cr/lexleo_vm_cr_api.h"
 
@@ -31,7 +30,6 @@
 
 lexleo_vm_env_t lexleo_vm_default_env(
 	const osal_mem_ops_t *mem_ops,
-	const osal_stdio_ops_t *stdio_ops,
 	const osal_file_ops_t *file_ops,
 	const osal_str_ops_t *str_ops,
 	const osal_time_ops_t *time_ops,
@@ -41,7 +39,6 @@ lexleo_vm_env_t lexleo_vm_default_env(
 ) {
 	return (lexleo_vm_env_t){
 		.mem_ops = mem_ops,
-		.stdio_ops = stdio_ops,
 		.file_ops = file_ops,
 		.str_ops = str_ops,
 		.time_ops = time_ops,
@@ -76,7 +73,6 @@ lexleo_vm_status_t lexleo_vm_create(
 	}
 
 	tmp->mem_ops = env->mem_ops;
-	tmp->stdio_ops = env->stdio_ops;
 	tmp->file_ops = env->file_ops;
 	tmp->str_ops = env->str_ops;
 	tmp->time_ops = env->time_ops;
@@ -107,6 +103,9 @@ lexleo_vm_status_t lexleo_vm_complete_default_init(
 	lexleo_vm_t *vm,
 	const lexleo_vm_cfg_t *cfg
 ) {
+	(void)vm;
+	(void)cfg;
+
 	LEXLEO_ASSERT(
 		   vm
 		&& cfg

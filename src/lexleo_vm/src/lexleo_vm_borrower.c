@@ -12,6 +12,8 @@
  * previously created and initialized LexLeo VM handles.
  */
 
+#include "lexleo_vm_ram/lexleo_vm_ram.h"
+
 #include "internal/lexleo_vm_handle.h"
 
 #include "lexleo_vm/borrowers/lexleo_vm_borrowers_api.h"

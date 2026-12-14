@@ -13,6 +13,7 @@
 ## Internal callbacks
 
 - @subpage specifications_dynamic_buffer_stream_read
+- @subpage specifications_dynamic_buffer_stream_try_read_byte
 - @subpage specifications_dynamic_buffer_stream_write
 - @subpage specifications_dynamic_buffer_stream_flush
 - @subpage specifications_dynamic_buffer_stream_close

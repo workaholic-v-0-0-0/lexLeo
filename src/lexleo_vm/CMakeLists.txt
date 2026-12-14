@@ -18,12 +18,13 @@ target_link_libraries(
     PRIVATE
         osal_mem
         osal_file
-        osal_stdio
         osal_str
         osal_time
         stream_borrower
         logger_borrower
+        lexleo_vm_ram
         lexleo_assert
+        lexleo_policy_headers
 )
 
 add_library(
@@ -44,7 +45,6 @@ target_link_libraries(
         lexleo_vm_borrower
         osal_mem
         osal_file
-        osal_stdio
         osal_str
         osal_time
         stream_cr
@@ -53,6 +53,7 @@ target_link_libraries(
         dynamic_buffer_stream_cr
         stdio_stream_cr
         fs_stream_cr
+        lexleo_vm_ram
         lexleo_assert
 )
 

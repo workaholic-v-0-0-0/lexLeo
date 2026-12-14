@@ -12,17 +12,23 @@
     - lexleo_app unit tests
     - lexleo_app no_double integration tests
 - resume lexleo_vm development to support lexleo_app_run()
-
-
+- consider adding an optional memory-mapped compilation device to lexleo_vm
+  to allow guest programs to compile LexLeo source code at runtime through
+  an external host compiler service
 
 
 
 draft:
 
-- lexleo_vm need to be finalized
-- lexleo_app need to be finalized
+<here> think what kernel do exactly: i initialization, then lauch a shell ; and it manages at least two process : the shell and itself ; and scheduling is done via a timer ; hence a new cause of IRQ is needed.
 
-remove err from vm
+- in lexleo_vm, make this device: lexleo_vm_toolchain_device_t toolchain;
+- interpreter will be a program which will be executed by the LexLeo kernel.
+- permit several interruption handle because of the need of a timer device in order to have a scheduler into kernel.
+- in lexleo_vm, make this device: lexleo_vm_timer_t timer;
+- hence replace (bool irq_line;) by (typedef struct lexleo_vm_irq_lines_t { bool input; bool timer; } lexleo_vm_irq_lines_t;
+
+
 typedef enum lexleo_vm_opcode_t {
     LEXLEO_VM_OP_STORE         = 0x01,
     LEXLEO_VM_OP_LOAD          = 0x02,

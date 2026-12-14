@@ -1,0 +1,12 @@
+/**
+ * @defgroup lexleo_vm_ram_api LexLeo VM RAM controller API
+ * @ingroup lexleo_hardware_group
+ *
+ * @brief Simulated random-access memory and controller operations.
+ *
+ * @details
+ * Defines the RAM representation and provides byte-level read and write
+ * operations using RAM-relative offsets.
+ *
+ * Physical address decoding is the responsibility of the interconnect.
+ */

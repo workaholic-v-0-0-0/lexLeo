@@ -13,6 +13,7 @@
 ## Internal callbacks
 
 - @subpage specifications_fs_stream_read
+- @subpage specifications_fs_stream_try_read_byte
 - @subpage specifications_fs_stream_write
 - @subpage specifications_fs_stream_flush
 - @subpage specifications_fs_stream_close
