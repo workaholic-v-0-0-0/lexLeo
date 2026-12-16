@@ -5,7 +5,7 @@
 #include "lexleo_vm/borrowers/lexleo_vm_borrowers_types.h"
 #include "lexleo_vm/cr/lexleo_vm_cr_types.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #ifdef __cplusplus
 extern "C" {

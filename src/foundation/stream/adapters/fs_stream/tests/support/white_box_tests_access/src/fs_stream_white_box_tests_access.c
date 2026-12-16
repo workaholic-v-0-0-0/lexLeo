@@ -17,7 +17,7 @@
 
 #include "internal/fs_stream_handle.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 const osal_file_ops_t *fs_stream_get_file_ops(
 	const fs_stream_t *fs_stream

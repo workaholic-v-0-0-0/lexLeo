@@ -18,7 +18,7 @@
 
 #include "internal/dynamic_buffer_stream_handle.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 const osal_mem_ops_t *dynamic_buffer_stream_get_mem_ops(
 	const dynamic_buffer_stream_t *dynamic_buffer_stream

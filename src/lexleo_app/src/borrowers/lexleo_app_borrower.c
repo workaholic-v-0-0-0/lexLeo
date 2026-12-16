@@ -19,7 +19,7 @@
 #include "logger/borrowers/logger_borrowers_api.h"
 #include "lexleo_vm/borrowers/lexleo_vm_borrowers_api.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 lexleo_app_status_t lexleo_app_run(lexleo_app_t *app)
 {

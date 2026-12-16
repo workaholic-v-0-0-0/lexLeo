@@ -4,8 +4,8 @@
 
 #include "tools/osal/osal_process.h"
 
-#include "policy/lexleo_win32_base.h"
-#include "policy/lexleo_cstring.h"
+#include "lexleo_policy/win32/lexleo_win32_base.h"
+#include "lexleo_policy/cstd/lexleo_cstd_string.h"
 
 static int append_arg(
 	char *dst,

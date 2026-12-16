@@ -15,7 +15,7 @@
 #ifndef LEXLEO_DYNAMIC_BUFFER_STREAM_STATE_H
 #define LEXLEO_DYNAMIC_BUFFER_STREAM_STATE_H
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #define DYNAMIC_BUFFER_STREAM_DEFAULT_CAPACITY 256
 

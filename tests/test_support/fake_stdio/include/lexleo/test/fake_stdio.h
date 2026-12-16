@@ -22,7 +22,7 @@
 
 #include "osal/stdio/osal_stdio_ops.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #define FAKE_STDIO_BUF_SIZE 1024
 

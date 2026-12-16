@@ -18,7 +18,7 @@
 
 #include "osal/stdio/osal_stdio_types.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #ifdef __cplusplus
 extern "C" {

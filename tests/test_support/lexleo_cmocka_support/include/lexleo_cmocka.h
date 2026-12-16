@@ -11,12 +11,12 @@
 #ifndef LEXLEO_TEST_LEXLEO_CMOCKA_H
 #define LEXLEO_TEST_LEXLEO_CMOCKA_H
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_jmp.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_arg.h"
+#include "lexleo_policy/cstd/lexleo_cstd_jmp.h"
 
 #include <cmocka.h>
 
 #include "lexleo_cmocka_xmacro_helpers.h"
 
-#endif // LEXLEO_TEST_LEXLEO_CMOCKA_H
+#endif /* LEXLEO_TEST_LEXLEO_CMOCKA_H */

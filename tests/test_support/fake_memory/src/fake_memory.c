@@ -23,7 +23,7 @@
 
 #include "osal/str/osal_str.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #ifndef TEST_ARENA_SIZE
   #define TEST_ARENA_SIZE (64u * 1048576u)

@@ -15,7 +15,7 @@
  * standard-library backend selected through policy headers.
  */
 
-#include "policy/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
 
 const char *osal_getenv(const char* name)
 {

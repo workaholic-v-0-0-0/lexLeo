@@ -7,7 +7,7 @@
 
 #include "tools/osal/osal_process.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 int main(int argc, char **argv)
 {

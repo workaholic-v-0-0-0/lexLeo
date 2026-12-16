@@ -20,7 +20,7 @@
 #include "osal/time/osal_time_ops.h"
 #include "osal/mem/osal_mem_ops.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 /**
  * @brief Private backend handle for the `logger_default` adapter.

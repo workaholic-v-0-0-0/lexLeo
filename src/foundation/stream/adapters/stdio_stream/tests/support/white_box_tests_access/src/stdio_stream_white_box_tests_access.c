@@ -17,7 +17,7 @@
 
 #include "internal/stdio_stream_handle.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 const osal_stdio_ops_t *stdio_stream_get_stdio_ops(
 	const stdio_stream_t *stdio_stream

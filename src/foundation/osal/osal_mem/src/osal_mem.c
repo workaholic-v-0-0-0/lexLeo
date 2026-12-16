@@ -11,8 +11,8 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/mem/osal_mem_ops.h"
 
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstring.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_string.h"
 
 void *osal_malloc(size_t size) { return malloc(size); }
 void osal_free(void *ptr) { free(ptr); }

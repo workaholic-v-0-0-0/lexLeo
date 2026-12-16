@@ -23,9 +23,9 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/mem/test/osal_mem_fake_provider.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_jmp.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_jmp.h"
 
 #include "lexleo_cmocka.h"
 

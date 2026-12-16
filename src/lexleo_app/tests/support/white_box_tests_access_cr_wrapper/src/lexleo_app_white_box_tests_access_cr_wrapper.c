@@ -16,7 +16,7 @@
 
 #include "internal/lexleo_app_cr_internal.h"
 
-#include "policy/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
 
 static lexleo_app_env_t g_lexleo_app_default_env_impl = {0};
 

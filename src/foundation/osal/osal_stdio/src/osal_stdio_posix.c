@@ -25,9 +25,9 @@
 
 #include "internal/osal_stdio_internal.h"
 
-#include "policy/lexleo_assert.h"
-#include "policy/lexleo_cstd_errno.h"
-#include "policy/lexleo_posix_fcntl.h"
+#include "lexleo_policy/lexleo_assert.h"
+#include "lexleo_policy/cstd/lexleo_cstd_errno.h"
+#include "lexleo_policy/posix/lexleo_posix_fcntl.h"
 
 typedef struct osal_stdio_posix_info_t {
 	int fd;

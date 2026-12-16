@@ -16,7 +16,7 @@
 
 #include "internal/stream_handle.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 size_t stream_read(
 	stream_t *s,

@@ -23,7 +23,7 @@
 
 #include "osal/str/osal_str.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 stream_status_t stream_regular_file_creator_create(
 	const stream_regular_file_creator_t *creator,

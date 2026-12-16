@@ -21,7 +21,7 @@
 #include "osal/file/osal_file_ops.h"
 #include "osal/env/osal_env.h"
 
-#include "policy/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
 
 #define CLI_DEFAULT_CONFIG_PATH "/etc/lexleo/lexleo.conf"
 

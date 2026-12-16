@@ -26,7 +26,7 @@
 extern "C" {
 #endif
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 size_t osal_strlen(const char *s);
 int osal_strcmp(const char *s1, const char *s2);

@@ -16,7 +16,7 @@
 #include "lexleo_app/cr_opaque/lexleo_app_cr_opaque_api.h"
 #include "lexleo_app/borrowers/lexleo_app_borrowers_api.h"
 
-#include "policy/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
 
 int cli_main(void)
 {

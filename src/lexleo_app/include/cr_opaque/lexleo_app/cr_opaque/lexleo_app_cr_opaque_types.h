@@ -12,13 +12,13 @@
  * dynamic library paths, and application stream configuration.
  */
 
-#ifndef LEXLEO_LEXLEO_APP_CR_OPAQUE_TYPES_H
-#define LEXLEO_LEXLEO_APP_CR_OPAQUE_TYPES_H
+#ifndef LEXLEO_APP_CR_OPAQUE_TYPES_H
+#define LEXLEO_APP_CR_OPAQUE_TYPES_H
 
 #include "lexleo_app/common/lexleo_app_action_type.h"
 #include "lexleo_app/borrowers/lexleo_app_borrowers_api.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -101,4 +101,4 @@ typedef struct lexleo_app_cfg_t {
 }
 #endif
 
-#endif /* LEXLEO_LEXLEO_APP_CR_OPAQUE_TYPES_H */
+#endif /* LEXLEO_APP_CR_OPAQUE_TYPES_H */

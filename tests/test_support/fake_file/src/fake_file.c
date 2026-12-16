@@ -22,7 +22,7 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/str/osal_str.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 fake_file_ctrl_t g_fake_file_ctrl_seq[FAKE_FILE_MAX_SEQ_LEN] = {0};
 static size_t g_fake_file_ctrl_seq_next = 0;

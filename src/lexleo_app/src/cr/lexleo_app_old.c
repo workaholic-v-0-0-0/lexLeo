@@ -28,7 +28,7 @@
 
 #include "lexleo_vm/cr/lexleo_vm_cr_api.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 static lexleo_app_io_cfg_t lexleo_app_default_stdio_io_cfg(void);
 lexleo_app_cfg_t lexleo_app_default_cfg(void)

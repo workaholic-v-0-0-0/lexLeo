@@ -23,7 +23,7 @@
 #include "osal/mem/osal_mem_types.h"
 #include "osal/mem/osal_mem.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 static size_t dynamic_buffer_stream_read(
 	void *backend,

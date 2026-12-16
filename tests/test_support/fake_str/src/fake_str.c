@@ -14,7 +14,7 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/str/osal_str.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #include "lexleo_cmocka.h"
 

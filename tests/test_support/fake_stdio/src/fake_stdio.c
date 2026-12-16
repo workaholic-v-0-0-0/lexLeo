@@ -16,6 +16,7 @@
 
 #include "osal/mem/osal_mem.h"
 
+#include "lexleo_policy/cstd/lexleo_cstd_arg.h"
 #include "lexleo_cmocka.h"
 
 fake_stdio_ctrl_t g_fake_stdio_ctrl = {0};

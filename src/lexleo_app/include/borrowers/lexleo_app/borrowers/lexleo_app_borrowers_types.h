@@ -11,8 +11,8 @@
  * Declares the opaque application handle and runtime status codes.
  */
 
-#ifndef LEXLEO_LEXLEO_APP_BORROWERS_TYPES_H
-#define LEXLEO_LEXLEO_APP_BORROWERS_TYPES_H
+#ifndef LEXLEO_APP_BORROWERS_TYPES_H
+#define LEXLEO_APP_BORROWERS_TYPES_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -31,4 +31,4 @@ typedef enum lexleo_app_status_t {
 }
 #endif
 
-#endif /* LEXLEO_LEXLEO_APP_BORROWERS_TYPES_H */
+#endif /* LEXLEO_APP_BORROWERS_TYPES_H */

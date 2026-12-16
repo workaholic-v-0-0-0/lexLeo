@@ -20,7 +20,7 @@
 #include "internal/creators/stream_dynamic_buffer_creator_type.h"
 #include "internal/stream_internal_api.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 stream_status_t stream_dynamic_buffer_creator_create(
 	const stream_dynamic_buffer_creator_t *creator,

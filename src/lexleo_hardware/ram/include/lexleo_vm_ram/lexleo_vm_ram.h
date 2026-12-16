@@ -20,7 +20,7 @@
 
 #include "lexleo_hardware/lexleo_vm_hardware_specs.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 /**
  * @brief Simulated random-access memory.

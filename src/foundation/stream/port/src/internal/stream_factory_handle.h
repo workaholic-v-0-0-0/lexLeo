@@ -21,7 +21,7 @@
 
 #include "osal/mem/osal_mem_types.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 /**
  * @brief Adapter provider entry registered in a stream factory.

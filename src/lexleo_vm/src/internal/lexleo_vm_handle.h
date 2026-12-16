@@ -16,8 +16,8 @@
  * be included by public API clients.
  */
 
-#ifndef LEXLEO_LEXLEO_VM_HANDLE_H
-#define LEXLEO_LEXLEO_VM_HANDLE_H
+#ifndef LEXLEO_VM_HANDLE_H
+#define LEXLEO_VM_HANDLE_H
 
 #include "osal/mem/osal_mem_types.h"
 #include "osal/file/osal_file_types.h"
@@ -76,4 +76,4 @@ struct lexleo_vm_t {
 }
 #endif
 
-#endif /* LEXLEO_LEXLEO_VM_HANDLE_H */
+#endif /* LEXLEO_VM_HANDLE_H */

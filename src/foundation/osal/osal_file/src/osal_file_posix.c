@@ -28,12 +28,12 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/str/osal_str.h"
 
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_io.h"
-#include "policy/lexleo_cstd_errno.h"
-#include "policy/lexleo_cstd_limits.h"
-#include "policy/lexleo_assert.h"
-#include "policy/lexleo_posix_sys_stat.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_io.h"
+#include "lexleo_policy/cstd/lexleo_cstd_errno.h"
+#include "lexleo_policy/cstd/lexleo_cstd_limits.h"
+#include "lexleo_policy/lexleo_assert.h"
+#include "lexleo_policy/posix/lexleo_posix_sys_stat.h"
 
 /**
  * @brief Map a platform `errno` value to an `osal_file_status_t`.

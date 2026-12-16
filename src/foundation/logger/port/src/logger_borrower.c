@@ -19,7 +19,7 @@
 
 #include "internal/logger_handle.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 logger_status_t logger_log(logger_t *logger, const char *message)
 {

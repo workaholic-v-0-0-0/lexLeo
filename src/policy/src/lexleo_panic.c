@@ -2,11 +2,10 @@
  * Copyright (C) 2026 Sylvain Labopin
  */
 
-#include "policy/lexleo_panic.h"
-#include "policy/lexleo_cstd_lib.h"
+#include "lexleo_policy/lexleo_panic.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
 
 #include "osal/stdio/osal_stdio_ops.h"
-#include "osal/mem/osal_mem.h"
 #include "osal/str/osal_str.h"
 
 void lexleo_panic(const char *msg) {

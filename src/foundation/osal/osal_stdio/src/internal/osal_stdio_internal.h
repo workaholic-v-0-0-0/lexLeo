@@ -17,8 +17,8 @@
 
 #include "osal/stdio/osal_stdio_types.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_io.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_io.h"
 
 struct OSAL_STDIO {
 	FILE *fp;

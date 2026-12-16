@@ -26,7 +26,6 @@ target_link_libraries(
     lexleo_panic
     PRIVATE
         osal_stdio
-        osal_mem
         osal_str
         lexleo_policy_headers
 )

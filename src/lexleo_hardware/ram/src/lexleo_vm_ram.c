@@ -14,7 +14,7 @@
 
 #include "lexleo_vm_ram/lexleo_vm_ram.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 void lexleo_vm_ram_write_byte(
 	lexleo_vm_ram_t *ram,

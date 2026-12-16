@@ -21,7 +21,7 @@
 #include "osal/str/osal_str.h"
 #include "osal/mem/osal_mem.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 void lexleo_app_inject_in(lexleo_app_t *app, stream_t *in)
 {

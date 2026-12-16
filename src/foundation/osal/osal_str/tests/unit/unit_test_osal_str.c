@@ -32,7 +32,7 @@
 
 #include "lexleo_cmocka.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 /**
  * @brief Test `osal_str_default_ops()`.

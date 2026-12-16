@@ -42,7 +42,7 @@
 
 #include "lexleo_vm/cr/lexleo_vm_cr_api.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 #define LEXLEO_APP_FILE_CREATOR_DEFAULT_KEY "fs"
 #define LEXLEO_APP_STDIO_CREATOR_DEFAULT_KEY "stdio"

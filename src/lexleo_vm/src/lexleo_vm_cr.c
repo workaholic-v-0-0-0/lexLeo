@@ -26,7 +26,7 @@
 #include "stdio_stream/cr/stdio_stream_cr_api.h"
 #include "fs_stream/cr/fs_stream_cr_api.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 lexleo_vm_env_t lexleo_vm_default_env(
 	const osal_mem_ops_t *mem_ops,

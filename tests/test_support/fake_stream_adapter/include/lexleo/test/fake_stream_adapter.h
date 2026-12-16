@@ -24,7 +24,7 @@
 #include "stream/adapters/stream_adapters_regular_file_contract.h"
 #include "stream/adapters/stream_adapters_standard_stream_contract.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #define FAKE_STREAM_ADAPTER_BUF_SIZE 1024
 #define FAKE_STREAM_ADAPTER_MAX_SEQ_LEN 256

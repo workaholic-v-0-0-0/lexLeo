@@ -21,7 +21,7 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/str/osal_str.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 fs_stream_cfg_t fs_stream_default_cfg(void)
 {

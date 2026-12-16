@@ -17,7 +17,7 @@
 
 #include "internal/logger_handle.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 void logger_inject_backend(logger_t *logger, void *backend)
 {

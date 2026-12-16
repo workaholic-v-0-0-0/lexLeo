@@ -12,8 +12,8 @@
  * and services for application creation and default initialization.
  */
 
-#ifndef LEXLEO_LEXLEO_APP_CR_INTERNAL_H
-#define LEXLEO_LEXLEO_APP_CR_INTERNAL_H
+#ifndef LEXLEO_APP_CR_INTERNAL_H
+#define LEXLEO_APP_CR_INTERNAL_H
 
 #include "lexleo_app/borrowers/lexleo_app_borrowers_types.h"
 #include "lexleo_app/cr_opaque/lexleo_app_cr_opaque_types.h"
@@ -117,4 +117,4 @@ lexleo_app_cr_status_t lexleo_app_complete_default_init(
 }
 #endif
 
-#endif /* LEXLEO_LEXLEO_APP_CR_INTERNAL_H */
+#endif /* LEXLEO_APP_CR_INTERNAL_H */

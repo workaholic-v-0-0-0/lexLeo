@@ -19,7 +19,7 @@
 
 #include "osal/mem/osal_mem_ops.h"
 
-#include "policy/lexleo_cstd_io.h"
+#include "lexleo_policy/cstd/lexleo_cstd_io.h"
 
 /**
  * @brief Private representation of an acquired OSAL file handle.

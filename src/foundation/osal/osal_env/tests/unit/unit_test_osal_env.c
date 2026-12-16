@@ -18,6 +18,8 @@
 
 #include "osal/env/osal_env.h"
 
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+
 #include "lexleo_cmocka.h"
 
 /**

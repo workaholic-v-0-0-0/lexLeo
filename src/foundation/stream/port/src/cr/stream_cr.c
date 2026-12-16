@@ -22,7 +22,7 @@
 #include "osal/mem/osal_mem_ops.h"
 #include "osal/str/osal_str.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 #define STREAM_FACTORY_DEFAULT_CAPACITY 16
 

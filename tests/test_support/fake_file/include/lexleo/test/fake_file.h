@@ -21,7 +21,7 @@
 
 #include "osal/file/osal_file_ops.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #define FAKE_FILE_MAX_SEQ_LEN 256
 #define FAKE_FILE_BUF_SIZE 1024
