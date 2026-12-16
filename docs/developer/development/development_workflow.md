@@ -35,25 +35,25 @@ and **Tests**.
 ## Rebuild, generate documentation and open it with a web browser
 
    ```bash
-   ./scripts/re_debug_build-make_and_open_doc.sh
+   ./scripts/rebuild_debug_and_open_docs.sh
    ```
 
 ## Rebuild and run unit tests without memory checking
 
    ```bash
-   ./scripts/re_debug_build-check.sh 
+   ./scripts/rebuild_debug_and_test.sh 
    ```
 
 ## Rebuild and run unit tests with memory checking
 
    ```bash
-   ./scripts/re_debug_build-check_memory.sh
+   ./scripts/rebuild_debug_and_check_memory.sh
    ```
 
 ## Rebuild and update documentation on droplet (if SSH access is configured) :
 
    ```bash
-   ./scripts/update_docs_on_droplet.sh 
+   ./scripts/deploy_docs.sh 
    ```
 
 # steps for a commit for a module:

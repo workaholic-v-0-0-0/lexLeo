@@ -26,7 +26,7 @@ extern "C" {
 
 #include "osal/mem/osal_mem_types.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 struct osal_str_ops_t {
 	char *(*strdup) (const char *s, const osal_mem_ops_t *mem_ops);

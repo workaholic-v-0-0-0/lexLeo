@@ -23,7 +23,7 @@ target_link_libraries(
         osal_file
         osal_str
         osal_time
-        stream_owner # Can create stream_t during runtime.
+        stream_owner # Required for runtime stream creation and destruction.
         logger_borrower
         lexleo_vm_borrower
         lexleo_assert
@@ -66,6 +66,8 @@ target_link_libraries(
 
         lexleo_app_borrower
 
+        lexleo_policy_headers
+
     PRIVATE
 
         osal_mem
@@ -86,8 +88,8 @@ target_link_libraries(
 
         lexleo_vm_cr
 
-        lexleo_policy_headers
         lexleo_assert
+        lexleo_panic
 )
 
 if (BUILD_TESTING)

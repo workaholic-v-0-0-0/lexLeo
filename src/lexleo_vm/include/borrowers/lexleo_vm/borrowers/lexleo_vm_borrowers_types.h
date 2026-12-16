@@ -12,8 +12,8 @@
  * the public LexLeo VM API.
  */
 
-#ifndef LEXLEO_LEXLEO_VM_BORROWERS_TYPES_H
-#define LEXLEO_LEXLEO_VM_BORROWERS_TYPES_H
+#ifndef LEXLEO_VM_BORROWERS_TYPES_H
+#define LEXLEO_VM_BORROWERS_TYPES_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -48,4 +48,4 @@ typedef enum {
 }
 #endif
 
-#endif /* LEXLEO_LEXLEO_VM_BORROWERS_TYPES_H */
+#endif /* LEXLEO_VM_BORROWERS_TYPES_H */

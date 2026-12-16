@@ -8,11 +8,8 @@
  * @brief Public API of the `osal_env` module.
  *
  * @details
- * This header declares the portable environment access services provided by
- * the Operating System Abstraction Layer.
- *
- * Current public services:
- * - `osal_getenv()`
+ * This header declares portable read-only access to process environment
+ * variables through the Operating System Abstraction Layer.
  */
 
 #ifndef LEXLEO_OSAL_ENV_H
@@ -28,4 +25,4 @@ const char *osal_getenv(const char *name);
 }
 #endif
 
-#endif // LEXLEO_OSAL_ENV_H
+#endif /* LEXLEO_OSAL_ENV_H */

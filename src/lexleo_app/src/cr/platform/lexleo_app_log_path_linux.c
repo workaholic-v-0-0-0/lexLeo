@@ -21,9 +21,9 @@
 #include "osal/file/osal_file_ops.h"
 #include "osal/env/osal_env.h"
 
-#include "policy/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
 
-#define CLI_DEFAULT_CONFIG_PATH "/etc/lexleo/lexleo.conf"
+#define LEXLEO_APP_DEFAULT_CONFIG_PATH "/etc/lexleo/lexleo.conf"
 
 bool lexleo_app_platform_ensure_log_parent_dir_exists(
 	const char *log_path,
@@ -73,7 +73,7 @@ bool lexleo_app_platform_ensure_log_parent_dir_exists(
 
 const char *lexleo_app_platform_default_config_path(void)
 {
-	return CLI_DEFAULT_CONFIG_PATH;
+	return LEXLEO_APP_DEFAULT_CONFIG_PATH;
 }
 
 bool lexleo_app_platform_resolve_default_log_path(char *buf, size_t buf_size)

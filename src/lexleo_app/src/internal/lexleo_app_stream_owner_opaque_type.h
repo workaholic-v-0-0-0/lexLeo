@@ -14,8 +14,8 @@
  * access to these resources.
  */
 
-#ifndef LEXLEO_LEXLEO_APP_STREAM_OWNER_OPAQUE_TYPE_H
-#define LEXLEO_LEXLEO_APP_STREAM_OWNER_OPAQUE_TYPE_H
+#ifndef LEXLEO_APP_STREAM_OWNER_OPAQUE_TYPE_H
+#define LEXLEO_APP_STREAM_OWNER_OPAQUE_TYPE_H
 
 #include "stream/common/stream_factory_opaque_type.h"
 #include "stream/owners/stream_creators_api.h"
@@ -36,4 +36,4 @@ struct lexleo_app_stream_owner_opaque_t {
 
 };
 
-#endif /* LEXLEO_LEXLEO_APP_STREAM_OWNER_OPAQUE_TYPE_H */
+#endif /* LEXLEO_APP_STREAM_OWNER_OPAQUE_TYPE_H */

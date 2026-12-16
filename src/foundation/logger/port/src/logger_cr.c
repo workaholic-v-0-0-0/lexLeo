@@ -18,7 +18,7 @@
 
 #include "osal/mem/osal_mem_ops.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 logger_env_t logger_default_env(
 	const logger_vtbl_t *vtbl,

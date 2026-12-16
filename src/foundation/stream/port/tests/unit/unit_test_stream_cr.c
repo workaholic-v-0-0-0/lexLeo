@@ -24,9 +24,9 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/mem/test/osal_mem_fake_provider.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_jmp.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_jmp.h"
 
 #include "lexleo_cmocka.h"
 
@@ -109,7 +109,7 @@ static int setup_stream_t_lifecycle(void **state)
 {
 	LEXLEO_CMOCKA_INIT_SETUP(stream_t_lifecycle, state, tc, fx);
 
-	fake_memory_reset();
+	fake_mem_reset();
 	fx->env.mem = osal_mem_test_fake_ops();
 	fx->env.vtbl = &stream_fake_adapter_vtbl;
 	stream_fake_adapter_init_backend(&fx->fake_adapter_backend_injected_by_test_infra);
@@ -134,7 +134,7 @@ static void test_stream_t_lifecycle(void **state)
 	const test_stream_t_lifecycle_case_t *tc = fx->tc;
 
 	// ARRANGE
-	if (tc->scenario == STREAM_T_LIFECYCLE_SCENARIO_OOM) { fake_memory_fail_only_on_call(1); }
+	if (tc->scenario == STREAM_T_LIFECYCLE_SCENARIO_OOM) { fake_mem_fail_only_on_call(1); }
 
 	// ACT
 	stream_status_t ret = stream_create(&fx->stream, &fx->env);
@@ -143,9 +143,9 @@ static void test_stream_t_lifecycle(void **state)
 	if (tc->scenario == STREAM_T_LIFECYCLE_SCENARIO_OOM) {
 		assert_int_equal(ret, STREAM_STATUS_OOM);
 		assert_ptr_equal(fx->stream, fx->sentinel);
-		assert_true(fake_memory_no_leak());
-		assert_true(fake_memory_no_invalid_free());
-		assert_true(fake_memory_no_double_free());
+		assert_true(fake_mem_no_leak());
+		assert_true(fake_mem_no_invalid_free());
+		assert_true(fake_mem_no_double_free());
 		return;
 	}
 
@@ -205,9 +205,9 @@ static void test_stream_t_lifecycle(void **state)
 	assert_null(fx->stream);
 	assert_int_equal(backend->close_call_count, 1);
 	assert_ptr_equal(backend->last_close_backend, backend);
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 }
 
 static const test_stream_t_lifecycle_case_t CASE_STREAM_T_LIFECYCLE_OOM = {
@@ -311,7 +311,7 @@ static int setup_stream_factory_t_lifecycle(void **state)
 {
 	LEXLEO_CMOCKA_INIT_SETUP(stream_factory_t_lifecycle, state, tc, fx);
 
-	fake_memory_reset();
+	fake_mem_reset();
 	fx->mem_arg = osal_mem_test_fake_ops();
 
 	*state = fx;
@@ -332,8 +332,8 @@ static void test_stream_factory_t_lifecycle(void **state)
 
 	// ARRANGE
 	const stream_factory_cfg_t stream_factory_cfg = stream_default_factory_cfg();
-	if (tc->scenario == STREAM_FACTORY_T_LIFECYCLE_SCENARIO_HANDLE_OOM) { fake_memory_fail_only_on_call(1); }
-	if (tc->scenario == STREAM_FACTORY_T_LIFECYCLE_SCENARIO_REGISTRY_OOM) { fake_memory_fail_only_on_call(2); }
+	if (tc->scenario == STREAM_FACTORY_T_LIFECYCLE_SCENARIO_HANDLE_OOM) { fake_mem_fail_only_on_call(1); }
+	if (tc->scenario == STREAM_FACTORY_T_LIFECYCLE_SCENARIO_REGISTRY_OOM) { fake_mem_fail_only_on_call(2); }
 	stream_factory_t *factory_snapshot = fx->factory;
 
 	// ACT
@@ -363,9 +363,9 @@ static void test_stream_factory_t_lifecycle(void **state)
 
 	// ASSERT
 	assert_null(fx->factory);
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 }
 
 static const test_stream_factory_t_lifecycle_case_t CASE_STREAM_FACTORY_T_LIFECYCLE_HANDLE_OOM = {

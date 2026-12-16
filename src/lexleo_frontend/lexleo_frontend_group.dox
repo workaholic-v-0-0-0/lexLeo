@@ -1,0 +1,18 @@
+/** @defgroup lexleo_frontend_group LexLeo frontend modules
+ *  @ingroup api_reference
+ *
+ *  @brief User-facing entry-point modules.
+ *
+ *  @details
+ *  This group gathers the modules that expose LexLeo through user-facing
+ *  frontends.
+ *
+ *  It currently includes:
+ *  - the `lexleo` command-line interface module.
+ */
+
+/** @defgroup lexleo_frontend_internal_group LexLeo frontend internals
+ *  @ingroup internal_reference
+ *
+ *  @brief Private implementation details of LexLeo frontend modules.
+ */

@@ -18,11 +18,12 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/mem/osal_mem_ops.h"
 
-#include "policy/lexleo_cstring.h"
-#include "policy/lexleo_cstd_ctype.h"
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_io.h"
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/cstd/lexleo_cstd_string.h"
+#include "lexleo_policy/cstd/lexleo_cstd_ctype.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_arg.h"
+#include "lexleo_policy/cstd/lexleo_cstd_io.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 static char *osal_strdup(
 	const char *s,

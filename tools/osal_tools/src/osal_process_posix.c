@@ -4,9 +4,9 @@
 
 #include "tools/osal/osal_process.h"
 
-#include "policy/lexleo_posix_sys_types.h"
-#include "policy/lexleo_posix_unistd.h"
-#include "policy/lexleo_posix_sys_wait.h"
+#include "lexleo_policy/posix/lexleo_posix_sys_types.h"
+#include "lexleo_policy/posix/lexleo_posix_unistd.h"
+#include "lexleo_policy/posix/lexleo_posix_sys_wait.h"
 
 int osal_spawn(const char *program, char *const argv[])
 {

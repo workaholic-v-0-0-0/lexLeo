@@ -30,13 +30,13 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/str/osal_str.h"
 
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_errno.h"
-#include "policy/lexleo_cstd_io.h"
-#include "policy/lexleo_cstd_wchar.h"
-#include "policy/lexleo_cstring.h"
-#include "policy/lexleo_win32_base.h"
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_errno.h"
+#include "lexleo_policy/cstd/lexleo_cstd_io.h"
+#include "lexleo_policy/cstd/lexleo_cstd_wchar.h"
+#include "lexleo_policy/cstd/lexleo_cstd_string.h"
+#include "lexleo_policy/win32/lexleo_win32_base.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 /***
  * @brief Map a CRT `errno` value to an `osal_file_status_t`.

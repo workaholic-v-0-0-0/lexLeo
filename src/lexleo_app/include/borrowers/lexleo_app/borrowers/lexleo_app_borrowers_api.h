@@ -12,13 +12,10 @@
  * LexLeo application handle.
  */
 
-#ifndef LEXLEO_LEXLEO_APP_BORROWERS_API_H
-#define LEXLEO_LEXLEO_APP_BORROWERS_API_H
+#ifndef LEXLEO_APP_BORROWERS_API_H
+#define LEXLEO_APP_BORROWERS_API_H
 
-#include "lexleo_app/common/lexleo_app_limits.h"
 #include "lexleo_app/borrowers/lexleo_app_borrowers_types.h"
-
-#include "policy/lexleo_cstd_types.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -40,4 +37,4 @@ lexleo_app_status_t lexleo_app_run(lexleo_app_t *app);
 }
 #endif
 
-#endif /* LEXLEO_LEXLEO_APP_BORROWERS_API_H */
+#endif /* LEXLEO_APP_BORROWERS_API_H */

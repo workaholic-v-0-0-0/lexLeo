@@ -18,6 +18,10 @@
 
 #include "osal/env/osal_env.h"
 
+#include "osal/env/tests/osal_env_tests_posix_env.h"
+
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+
 #include "lexleo_cmocka.h"
 
 /**
@@ -59,23 +63,27 @@ typedef struct {
 // FIXTURES
 //-----------------------------------------------------------------------------
 
-static int setup_osal_getenv(void **state) {
-	const test_osal_getenv_case_t *tc = (test_osal_getenv_case_t *)(*state);
+static int setup_osal_getenv(void **state)
+{
+	const test_osal_getenv_case_t *tc =
+		(const test_osal_getenv_case_t *)(*state);
 
-	if (tc->scenario == OSAL_GETENV_SCENARIO_NAME_EXISTS) {
-		setenv("LEXLEO_TEST_ENV", "hello", 1);
-	}
-	if (tc->scenario == OSAL_GETENV_SCENARIO_NAME_MISSING) {
-		unsetenv("LEXLEO_TEST_ENV");
-	}
+	switch (tc->scenario) {
+		case OSAL_GETENV_SCENARIO_NAME_EXISTS:
+			return osal_env_tests_posix_setenv("LEXLEO_TEST_ENV", "hello", 1);
 
-	return 0;
+		case OSAL_GETENV_SCENARIO_NAME_MISSING:
+			return osal_env_tests_posix_unsetenv("LEXLEO_TEST_ENV");
+
+		default:
+			return -1;
+	}
 }
 
-static int teardown_osal_getenv(void **state) {
+static int teardown_osal_getenv(void **state)
+{
 	(void)state;
-	unsetenv("LEXLEO_TEST_ENV");
-	return 0;
+	return osal_env_tests_posix_unsetenv("LEXLEO_TEST_ENV");
 }
 
 //-----------------------------------------------------------------------------

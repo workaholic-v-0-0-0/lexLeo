@@ -1,7 +1,7 @@
 
 
-#ifndef LEXLEO_LEXLEO_APP_ACTION_TYPE_H
-#define LEXLEO_LEXLEO_APP_ACTION_TYPE_H
+#ifndef LEXLEO_APP_ACTION_TYPE_H
+#define LEXLEO_APP_ACTION_TYPE_H
 
 typedef enum lexleo_app_action_t {
 	LEXLEO_APP_ACTION_UNDEFINED = 0,
@@ -16,4 +16,4 @@ typedef enum lexleo_app_action_t {
 	LEXLEO_APP_ACTION_VERSION
 } lexleo_app_action_t;
 
-#endif /* LEXLEO_LEXLEO_APP_ACTION_TYPE_H */
+#endif /* LEXLEO_APP_ACTION_TYPE_H */

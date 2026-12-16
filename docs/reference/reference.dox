@@ -28,7 +28,7 @@
  *
  *  Typical contents include:
  *  - functions under test;
- *  - test doubles (for example `fake_memory`);
+ *  - test doubles (for example `fake_mem`);
  *  - tested scenarios;
  *  - expected behavior and observable results.
  */

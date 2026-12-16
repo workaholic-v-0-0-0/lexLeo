@@ -41,8 +41,10 @@ The currently supported action is `LEXLEO_APP_ACTION_CONTROL_VM`.
     - For `LEXLEO_APP_IO_STDIO` and `LEXLEO_APP_IO_BUFFER`,
       `path` and `mode` must be `NULL`.
     - For `LEXLEO_APP_IO_FILE`, `path` must point to a nonempty,
-      null-terminated file path and `mode` must be `"rb"`, `"wb"`,
-      or `"ab"`.
+      null-terminated file path.
+        - For `cfg->in`, `mode` must be `"rb"`.
+        - For `cfg->out` and `cfg->err`, `mode` must be `"wb"`
+          or `"ab"`.
 
 # Success
 

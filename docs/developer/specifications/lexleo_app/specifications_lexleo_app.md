@@ -28,3 +28,8 @@
 
 - @subpage specifications_lexleo_app_create
 - @subpage specifications_lexleo_app_complete_default_init
+
+## Log-file path management
+
+- @subpage specifications_lexleo_app_resolve_log_path
+- @subpage specifications_lexleo_app_platform_ensure_log_parent_dir_exists

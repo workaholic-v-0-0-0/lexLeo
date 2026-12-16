@@ -14,7 +14,7 @@
 
 #include "osal/mem/osal_mem_ops.h"
 
-#include "lexleo/test/fake_memory.h"
+#include "lexleo/test/fake_mem.h"
 
 #ifdef __cplusplus
 extern "C" {

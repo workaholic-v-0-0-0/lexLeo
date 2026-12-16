@@ -4,7 +4,7 @@
 
 #include "tools/osal/osal_tools.h"
 
-#include "policy/lexleo_win32_base.h"
+#include "lexleo_policy/win32/lexleo_win32_base.h"
 
 void osal_open_in_web_browser(const char *filepath) {
 	ShellExecuteA(

@@ -13,13 +13,13 @@
  * internal.
  */
 
-#ifndef LEXLEO_LEXLEO_APP_CR_OPAQUE_API_H
-#define LEXLEO_LEXLEO_APP_CR_OPAQUE_API_H
+#ifndef LEXLEO_APP_CR_OPAQUE_API_H
+#define LEXLEO_APP_CR_OPAQUE_API_H
 
 #include "lexleo_app/cr_opaque/lexleo_app_cr_opaque_types.h"
 #include "lexleo_app/borrowers/lexleo_app_borrowers_types.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -68,4 +68,4 @@ void lexleo_app_destroy(lexleo_app_t **app);
 }
 #endif
 
-#endif /* LEXLEO_LEXLEO_APP_CR_OPAQUE_API_H */
+#endif /* LEXLEO_APP_CR_OPAQUE_API_H */

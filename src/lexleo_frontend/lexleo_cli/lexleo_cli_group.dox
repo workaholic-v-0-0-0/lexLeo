@@ -1,0 +1,10 @@
+/**
+ * @defgroup lexleo_cli_group LexLeo CLI
+ * @ingroup lexleo_frontend_group
+ *
+ * @brief Command-line interface for LexLeo.
+ *
+ * @details
+ * This group documents the public entry point of the `lexleo`
+ * command-line interface.
+ */

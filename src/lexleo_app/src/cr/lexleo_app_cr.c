@@ -42,11 +42,17 @@
 
 #include "lexleo_vm/cr/lexleo_vm_cr_api.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_panic.h"
 
 #define LEXLEO_APP_FILE_CREATOR_DEFAULT_KEY "fs"
 #define LEXLEO_APP_STDIO_CREATOR_DEFAULT_KEY "stdio"
 #define LEXLEO_APP_BUFFER_CREATOR_DEFAULT_KEY "dbs"
+
+typedef enum {
+	LEXLEO_APP_IO_READ,
+	LEXLEO_APP_IO_WRITE
+} lexleo_app_io_access_t;
 
 lexleo_app_cfg_t lexleo_app_default_cfg(void)
 {
@@ -151,25 +157,35 @@ void lexleo_app_destroy(lexleo_app_t **app)
 	*app = NULL;
 }
 
-static bool lexleo_app_supported_io_cfg(const lexleo_app_io_cfg_t io_cfg)
-{
-	return
-			  (io_cfg.kind == LEXLEO_APP_IO_STDIO
-			&& io_cfg.path == NULL
-			&& io_cfg.mode == NULL)
-		||
-			(io_cfg.kind == LEXLEO_APP_IO_FILE
-		  && io_cfg.path != NULL
-		  && *io_cfg.path != '\0'
-		  && io_cfg.mode != NULL
-		  &&
-			  (osal_strcmp(io_cfg.mode, "rb") == 0
-			|| osal_strcmp(io_cfg.mode, "wb") == 0
-			|| osal_strcmp(io_cfg.mode, "ab") == 0))
-		||
-			   (io_cfg.kind == LEXLEO_APP_IO_BUFFER
-			&& io_cfg.path == NULL
-			&& io_cfg.mode == NULL);
+static bool lexleo_app_supported_io_cfg(
+	const lexleo_app_io_cfg_t io_cfg,
+	const lexleo_app_io_access_t access
+) {
+	switch (io_cfg.kind) {
+		case LEXLEO_APP_IO_STDIO:
+		case LEXLEO_APP_IO_BUFFER:
+			return io_cfg.path == NULL && io_cfg.mode == NULL;
+
+		case LEXLEO_APP_IO_FILE:
+			if (
+				   !io_cfg.path
+				|| *io_cfg.path == '\0'
+				|| !io_cfg.mode
+			) {
+				return false;
+			}
+
+			return
+					   (access == LEXLEO_APP_IO_READ
+					&& osal_strcmp(io_cfg.mode, "rb") == 0)
+				||
+					   (access == LEXLEO_APP_IO_WRITE
+					&&     (osal_strcmp(io_cfg.mode, "wb") == 0
+						|| osal_strcmp(io_cfg.mode, "ab") == 0));
+
+		default:
+			return false;
+	}
 }
 
 static bool lexleo_app_supported_action(const lexleo_app_action_t action)
@@ -187,13 +203,13 @@ static bool lexleo_app_supported_action(const lexleo_app_action_t action)
 	*/
 }
 
-static bool lexleo_app_supported_cfg(const lexleo_app_cfg_t cfg)
+static bool lexleo_app_supported_cfg(const lexleo_app_cfg_t *cfg)
 {
 	return
-		  (lexleo_app_supported_action(cfg.action)
-		&& lexleo_app_supported_io_cfg(cfg.in)
-		&& lexleo_app_supported_io_cfg(cfg.out)
-		&& lexleo_app_supported_io_cfg(cfg.err));
+		  (lexleo_app_supported_action(cfg->action)
+		&& lexleo_app_supported_io_cfg(cfg->in, LEXLEO_APP_IO_READ)
+		&& lexleo_app_supported_io_cfg(cfg->out, LEXLEO_APP_IO_WRITE)
+		&& lexleo_app_supported_io_cfg(cfg->err, LEXLEO_APP_IO_WRITE));
 }
 
 static bool lexleo_app_init_stream(
@@ -308,7 +324,9 @@ static bool lexleo_app_init_stream(
 			backend
 		);
 	if (stream_status != STREAM_STATUS_OK) {
-		vtbl->close(backend);
+		if (vtbl->close(backend) != STREAM_STATUS_OK) {
+			lexleo_panic("Failed to close stream backend.");
+		}
 		return false;
 	}
 
@@ -508,7 +526,7 @@ lexleo_app_cr_status_t lexleo_app_complete_default_init(
 		   app
 		&& app->stream_owner_opaque
 		&& cfg
-		&& lexleo_app_supported_cfg(*cfg)
+		&& lexleo_app_supported_cfg(cfg)
 	);
 
 	if (app->stream_owner_opaque->stream_factory) {

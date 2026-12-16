@@ -24,8 +24,8 @@
 #include "osal/mem/osal_mem_ops.h"
 #include "osal/str/osal_str.h"
 
-#include "policy/lexleo_assert.h"
-#include "policy/lexleo_panic.h"
+#include "lexleo_policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_panic.h"
 
 void stream_destroy(stream_t **s)
 {

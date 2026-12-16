@@ -18,7 +18,7 @@
 
 #include "lexleo_vm/borrowers/lexleo_vm_borrowers_api.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 lexleo_vm_status_t lexleo_vm_run(lexleo_vm_t *vm)
 {

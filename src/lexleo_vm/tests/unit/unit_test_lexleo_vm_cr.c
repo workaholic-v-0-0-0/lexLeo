@@ -20,7 +20,6 @@
 #include "lexleo_vm/tests/lexleo_vm_white_box_tests_access.h"
 
 #include "lexleo/test/fake_stream.h"
-
 #include "lexleo/test/fake_logger.h"
 
 #include "osal/mem/osal_mem.h"
@@ -31,9 +30,9 @@
 #include "osal/str/test/osal_str_fake_provider.h"
 #include "osal/time/test/osal_time_fake_provider.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_jmp.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_jmp.h"
 
 #include "lexleo_cmocka.h"
 
@@ -153,7 +152,7 @@ static int setup_lexleo_vm_t_lifecycle(void **state)
 	fake_logger_adapter_reset_instance(&fx->fake_logger_adapter);
 	fx->fake_logger = fake_logger_create_instance(&fx->fake_logger_adapter);
 
-	fake_memory_reset();
+	fake_mem_reset();
 
 	fake_str_reset();
 
@@ -174,7 +173,7 @@ static void test_lexleo_vm_t_lifecycle(void **state) {
 
 	// ARRANGE
 	lexleo_vm_t *lexleo_vm = NULL;
-	if (tc->scenario == LEXLEO_VM_T_LIFECYCLE_SCENARIO_LEXLEO_VM_HANDLE_OOM) { fake_memory_fail_only_on_call(1); }
+	if (tc->scenario == LEXLEO_VM_T_LIFECYCLE_SCENARIO_LEXLEO_VM_HANDLE_OOM) { fake_mem_fail_only_on_call(1); }
 	lexleo_vm_env_t lexleo_vm_env =
 		lexleo_vm_default_env(
 			osal_mem_test_fake_ops(),
@@ -238,9 +237,9 @@ static void test_lexleo_vm_t_lifecycle(void **state) {
 	assert_int_equal(fx->fake_in_adapter.close_call_count, 0);
 	assert_int_equal(fx->fake_out_adapter.close_call_count, 0);
 	assert_int_equal(fx->fake_logger_adapter.destroy_call_count, 0);
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 }
 
 static const test_lexleo_vm_t_lifecycle_case_t CASE_LEXLEO_VM_T_LIFECYCLE_LEXLEO_VM_HANDLE_OOM = {

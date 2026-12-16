@@ -27,9 +27,9 @@ runtime regular-file creation arguments.
 
 # Invalid arguments
 
-- `args->path` must not be `NULL`.
-- `args->path` must not be an empty string.
-- `args->path` length must be less than or equal to 255.
+- If `fs_stream->file == NULL`:
+    - `args->path` must not be `NULL`.
+    - `args->path` must not be an empty string.
 
 # Success
 
@@ -72,3 +72,5 @@ runtime regular-file creation arguments.
   namely internal borrowed dependencies and owned resources when applicable.
 - In the `fs_stream` adapter, this completion-time state consists of the owned
   file resource.
+- Path-length restrictions are delegated to the underlying OSAL file
+  implementation.

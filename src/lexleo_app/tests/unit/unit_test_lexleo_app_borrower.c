@@ -15,7 +15,7 @@
  * - @ref specifications_lexleo_app "lexleo_app specifications"
  */
 
-#include "lexleo_app/borrower/lexleo_app_borrower_api.h"
+#include "lexleo_app/borrowers/lexleo_app_borrowers_api.h"
 #include "lexleo_app/cr_opaque/lexleo_app_cr_opaque_api.h"
 
 #include "lexleo_app/tests/lexleo_app_white_box_tests_access_cr_wrapper.h"
@@ -35,9 +35,9 @@
 #include "osal/str/test/osal_str_fake_provider.h"
 #include "osal/time/test/osal_time_fake_provider.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_jmp.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_jmp.h"
 
 #include "lexleo_cmocka.h"
 

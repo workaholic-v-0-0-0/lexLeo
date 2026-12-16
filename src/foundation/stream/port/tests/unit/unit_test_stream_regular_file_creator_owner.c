@@ -24,9 +24,9 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/mem/test/osal_mem_fake_provider.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_jmp.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_jmp.h"
 
 #include "lexleo_cmocka.h"
 
@@ -77,7 +77,7 @@ static int setup_stream_regular_file_creator_create(void **state)
 {
 	LEXLEO_CMOCKA_INIT_SETUP(stream_regular_file_creator_create, state, tc, fx);
 
-	fake_memory_reset();
+	fake_mem_reset();
 	fx->fake_mem = osal_mem_test_fake_ops();
 	const stream_factory_cfg_t stream_factory_cfg = stream_default_factory_cfg();
 	assert_int_equal(stream_factory_cfg.fact_cap, 16);
@@ -121,9 +121,9 @@ static int teardown_stream_regular_file_creator_create(void **state)
 	stream_destroy(&fx->stream);
 	stream_destroy_regular_file_creator(&fx->regular_file_creator);
 	stream_destroy_factory(&fx->factory);
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 	osal_free(fx);
 	return 0;
 }
@@ -146,7 +146,7 @@ static void test_stream_regular_file_creator_create(void **state) {
 		case STREAM_REGULAR_FILE_CREATOR_CREATE_SCENARIO_PATH_NULL: arg_path = null_path; break;
 		case STREAM_REGULAR_FILE_CREATOR_CREATE_SCENARIO_PATH_EMPTY: arg_path = empty_path; break;
 		case STREAM_REGULAR_FILE_CREATOR_CREATE_SCENARIO_PATH_TOO_LONG: arg_path = too_long_path; break;
-		case STREAM_REGULAR_FILE_CREATOR_CREATE_SCENARIO_OOM: fake_memory_fail_only_on_call(1); arg_path = valid_path; break;
+		case STREAM_REGULAR_FILE_CREATOR_CREATE_SCENARIO_OOM: fake_mem_fail_only_on_call(1); arg_path = valid_path; break;
 		case STREAM_REGULAR_FILE_CREATOR_CREATE_SCENARIO_OK: arg_path = valid_path; break;
 		default: fail();
 	}

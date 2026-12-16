@@ -8,14 +8,13 @@
  * @brief Default implementation of the `osal_env` module.
  *
  * @details
- * This translation unit provides the backend implementation of the public
- * environment access services declared by `osal_env.h`.
- *
- * The current implementation delegates environment queries to the active
- * standard-library backend selected through policy headers.
+ * This file implements process environment variable lookup through
+ * the standard C library.
  */
 
-#include "policy/lexleo_cstd_lib.h"
+#include "osal/env/osal_env.h"
+
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
 
 const char *osal_getenv(const char* name)
 {

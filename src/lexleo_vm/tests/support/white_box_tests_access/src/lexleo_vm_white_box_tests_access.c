@@ -16,7 +16,7 @@
 
 #include "lexleo_vm/tests/lexleo_vm_white_box_tests_access.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 const osal_mem_ops_t *lexleo_vm_get_mem_ops(lexleo_vm_t *vm)
 {

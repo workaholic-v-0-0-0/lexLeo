@@ -19,6 +19,6 @@ target_link_libraries(
 		lexleo_policy_headers
 )
 
-if (BUILD_TESTING)
-	add_subdirectory(tests)
+if (BUILD_TESTING AND CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin)$")
+    add_subdirectory(tests)
 endif ()

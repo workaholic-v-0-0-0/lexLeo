@@ -21,7 +21,7 @@
 #include "internal/creators/stream_standard_stream_creator_type.h"
 #include "internal/stream_internal_api.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 stream_status_t stream_standard_stream_creator_create(
 	const stream_standard_stream_creator_t *creator,

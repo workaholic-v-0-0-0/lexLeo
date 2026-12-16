@@ -21,7 +21,7 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/str/osal_str.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 fs_stream_cfg_t fs_stream_default_cfg(void)
 {
@@ -305,7 +305,7 @@ fs_stream_status_t fs_stream_complete_default_init(
 		return FS_STREAM_STATUS_OK;
 	}
 
-	if (!args->path || *args->path == '\0' || osal_strlen(args->path) > 255) {
+	if (!args->path || *args->path == '\0') {
 		return FS_STREAM_STATUS_INVALID;
 	}
 

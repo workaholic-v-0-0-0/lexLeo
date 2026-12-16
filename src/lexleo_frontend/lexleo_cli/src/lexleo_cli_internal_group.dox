@@ -1,0 +1,5 @@
+/** @defgroup lexleo_cli_internal_group lexleo_cli private
+ *  @ingroup lexleo_frontend_internal_group
+ *
+ *  @brief Private implementation details of the command-line interface module.
+ */

@@ -17,7 +17,7 @@
 
 #include "internal/logger_default_handle.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 stream_t *logger_default_get_stream(
 	const logger_default_t *logger_default

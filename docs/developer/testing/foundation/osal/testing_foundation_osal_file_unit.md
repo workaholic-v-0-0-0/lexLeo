@@ -59,7 +59,7 @@ osal_file_status_t (*open)(
 ## Test doubles
 
 - fake memory provider via `osal_mem_test_fake_ops()`
-- `fake_memory`
+- `fake_mem`
 
 ## Tested scenarios
 
@@ -79,7 +79,7 @@ osal_file_status_t (*open)(
 - These tests validate the public acquisition contract of
   `osal_file_ops_t::open()`.
 - The OOM scenario is exercised through the injected memory operations table
-  and `fake_memory` fail injection.
+  and `fake_mem` fail injection.
 - Success requires a valid pathname, a supported portable mode, and a valid
   injected memory operations table.
 - Supported portable modes covered by the contract are `"rb"`, `"wb"`, and
@@ -106,7 +106,7 @@ size_t (*read)(
 ## Test doubles
 
 - fake memory provider via `osal_mem_test_fake_ops()`
-- `fake_memory`
+- `fake_mem`
 
 ## Tested scenarios
 
@@ -158,7 +158,7 @@ size_t (*write)(
 ## Test doubles
 
 - fake memory provider via `osal_mem_test_fake_ops()`
-- `fake_memory`
+- `fake_mem`
 
 ## Tested scenarios
 
@@ -201,7 +201,7 @@ osal_file_status_t (*flush)(OSAL_FILE *stream);
 ## Test doubles
 
 - fake memory provider via `osal_mem_test_fake_ops()`
-- `fake_memory`
+- `fake_mem`
 
 ## Tested scenarios
 
@@ -241,7 +241,7 @@ osal_file_status_t (*close)(OSAL_FILE *stream);
 ## Test doubles
 
 - fake memory provider via `osal_mem_test_fake_ops()`
-- `fake_memory`
+- `fake_mem`
 
 ## Tested scenarios
 
@@ -287,7 +287,7 @@ char *osal_file_gets(
 ## Test doubles
 
 - fake memory provider via `osal_mem_test_fake_ops()`
-- `fake_memory`
+- `fake_mem`
 
 ## Tested scenarios
 

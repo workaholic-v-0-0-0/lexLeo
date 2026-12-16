@@ -19,7 +19,7 @@
 #include "osal/file/osal_file_ops.h"
 #include "osal/env/osal_env.h"
 
-#define CLI_DEFAULT_CONFIG_PATH "C:\\Program Files\\LexLeo\\config\\lexleo.ini"
+#define LEXLEO_APP_DEFAULT_CONFIG_PATH "C:\\Program Files\\LexLeo\\config\\lexleo.ini"
 
 bool lexleo_app_platform_ensure_log_parent_dir_exists(
     const char *log_path, 
@@ -88,7 +88,7 @@ bool lexleo_app_platform_ensure_log_parent_dir_exists(
 
 const char *lexleo_app_platform_default_config_path(void)
 {
-    return CLI_DEFAULT_CONFIG_PATH;
+    return LEXLEO_APP_DEFAULT_CONFIG_PATH;
 }
 
 bool lexleo_app_platform_resolve_default_log_path(char* out, size_t out_size)

@@ -13,7 +13,7 @@ target_link_libraries(
     PRIVATE
         osal_str
         osal_mem
-        fake_memory
+        fake_mem
         osal_mem_fake_provider
         lexleo_cmocka_support
 )

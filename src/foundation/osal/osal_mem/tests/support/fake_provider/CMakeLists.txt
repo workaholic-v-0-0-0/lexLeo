@@ -16,6 +16,6 @@ target_include_directories(
 target_link_libraries(
     osal_mem_fake_provider
     PUBLIC
-        fake_memory
+        fake_mem
         osal_mem
 )

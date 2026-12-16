@@ -19,7 +19,7 @@
 #ifndef LEXLEO_OSAL_TIME_TYPES_H
 #define LEXLEO_OSAL_TIME_TYPES_H
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -5,27 +5,32 @@
 /**
  * @file lexleo_app_log_path.c
  * @ingroup lexleo_app_internal_group
- * @brief Common CLI log-path resolution services.
+ * @brief Platform-independent log-file path resolution for `lexleo_app`.
  *
  * @details
- * This translation unit implements the platform-independent part of the
- * internal CLI log-path services.
+ * This translation unit implements the common application log-file path
+ * resolution logic.
  *
  * It provides:
- * - parsing of the application configuration file to read `log_path`,
- * - fallback to the platform-default log-file path when needed,
- * - and delegation to platform-specific helpers for default-path discovery
- *   and parent-directory preparation.
+ * - extraction of `log_path` from the `[logger]` section of the application
+ *   configuration file;
+ * - fallback to the platform-default log-file path when needed;
+ * - delegation to platform-specific services for configuration-path
+ *   discovery, default log-file path resolution, and parent-directory
+ *   creation.
  */
 
-#include "../internal/lexleo_app_log_path.h"
-// ...
+#include "internal/lexleo_app_log_path.h"
+
+#include "lexleo_app/common/lexleo_app_limits.h"
 
 #include "osal/file/osal_file_ops.h"
 #include "osal/str/osal_str_ops.h"
 #include "osal/str/osal_str.h"
 #include "osal/mem/osal_mem_ops.h"
 #include "osal/mem/osal_mem.h"
+
+#include "lexleo_policy/lexleo_panic.h"
 
 static bool lexleo_app_trim_in_place(char* s)
 {
@@ -74,6 +79,15 @@ static bool lexleo_app_copy_string(
 	return true;
 }
 
+static void lexleo_app_close_config_file(
+	OSAL_FILE *cfg_file,
+	const osal_file_ops_t *file_ops
+) {
+	if (file_ops->close(cfg_file) != OSAL_FILE_STATUS_OK) {
+		lexleo_panic("Failed to close application config file.");
+	}
+}
+
 static bool lexleo_app_try_read_log_path_from_config(
 	char* out,
 	size_t out_size,
@@ -96,11 +110,14 @@ static bool lexleo_app_try_read_log_path_from_config(
 	if (st != OSAL_FILE_STATUS_OK)
 		return false;
 
-	char line[255] = { 0 };
+	char line[LEXLEO_APP_MAX_LINE_SIZE + 2] = { 0 };
 	bool in_logger_section = false;
 	while (file_ops->gets(line, sizeof(line), cfg_file, &st)) {
-		if (st != OSAL_FILE_STATUS_OK) {
-			(void)file_ops->close(cfg_file);
+		if (
+			   st != OSAL_FILE_STATUS_OK
+			|| osal_strlen(line) > LEXLEO_APP_MAX_LINE_SIZE)
+		{
+			lexleo_app_close_config_file(cfg_file, file_ops);
 			return false;
 		}
 
@@ -127,17 +144,12 @@ static bool lexleo_app_try_read_log_path_from_config(
 		char* val = eq + 1;
 
 		if (!lexleo_app_trim_in_place(key) || !lexleo_app_trim_in_place(val)) {
-			(void)file_ops->close(cfg_file);
+			lexleo_app_close_config_file(cfg_file, file_ops);
 			return false;
 		}
 
 		if (osal_strcmp(key, "log_path") != 0)
 			continue;
-
-		if (val[0] == '\0') {
-			(void)file_ops->close(cfg_file);
-			return false;
-		}
 
 		if (val[0] == '"' || val[0] == '\'') {
 			size_t len = osal_strlen(val);
@@ -147,17 +159,32 @@ static bool lexleo_app_try_read_log_path_from_config(
 			}
 		}
 
-		(void)file_ops->close(cfg_file);
+		if (val[0] == '\0') {
+			lexleo_app_close_config_file(cfg_file, file_ops);
+			return false;
+		}
+
+		lexleo_app_close_config_file(cfg_file, file_ops);
 		return lexleo_app_copy_string(out, out_size, val);
 	}
 
-	(void)file_ops->close(cfg_file);
+	lexleo_app_close_config_file(cfg_file, file_ops);
 	return false;
 }
 
-/* lexleo_app_resolve_log_path() tries to read log_path from the application
-   configuration, and falls back to the platform-default path only
-   when no valid configured path is provided. */
+/**
+ * @brief Resolve the effective application log-file path.
+ *
+ * @param[out] out Destination buffer for the resolved path.
+ * @param[in] out_size Capacity of the destination buffer in bytes.
+ * @param[in] mem_ops Borrowed memory operations.
+ * @param[in] file_ops Borrowed file operations.
+ *
+ * @return `true` on success, `false` otherwise.
+ *
+ * See contract:
+ * - @ref specifications_lexleo_app_resolve_log_path
+ */
 bool lexleo_app_resolve_log_path(
 	char *out,
 	size_t out_size,

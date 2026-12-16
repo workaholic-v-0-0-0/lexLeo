@@ -17,7 +17,7 @@
 
 #include "internal/stream_internal_api.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 void stream_inject_backend(stream_t *stream, void *backend)
 {

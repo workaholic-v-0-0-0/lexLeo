@@ -47,6 +47,7 @@ attached to it.
 # Failure
 
 - This function does not return an error status.
+- A failure to close a stream backend triggers `lexleo_panic()`.
 
 # Ownership
 

@@ -5,6 +5,6 @@
  * @brief Unit tests for the `osal_env` module.
  *
  * @details
- * The tests in this group verify the contracts of:
- * - `osal_getenv()`
+ * The tests in this group verify the contract of `osal_getenv()` for
+ * both existing and missing environment variables.
  */

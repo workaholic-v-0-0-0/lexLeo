@@ -22,9 +22,9 @@
 
 #include "osal/str/osal_str.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_inttypes.h"
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_inttypes.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 /**
  * @brief Write the `logger_default` timestamp prefix to the target stream.

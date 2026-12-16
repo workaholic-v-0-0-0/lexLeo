@@ -22,8 +22,8 @@
 
 #include "osal/mem/osal_mem.h"
 
-#include "policy/lexleo_assert.h"
-#include "policy/lexleo_panic.h"
+#include "lexleo_policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_panic.h"
 
 static stream_status_t stream_map_osal_stdio_status(osal_stdio_status_t st)
 {

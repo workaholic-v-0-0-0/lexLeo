@@ -19,10 +19,10 @@
 
 #include "osal/stdio/osal_stdio_ops.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_assert.h"
-#include "policy/lexleo_cstd_io.h"
-#include "policy/lexleo_cstd_errno.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/lexleo_assert.h"
+#include "lexleo_policy/cstd/lexleo_cstd_io.h"
+#include "lexleo_policy/cstd/lexleo_cstd_errno.h"
 
 static struct OSAL_STDIO g_stdout = {
 	.fp = NULL,

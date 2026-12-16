@@ -21,7 +21,7 @@
 #ifndef LEXLEO_OSAL_MEM_H
 #define LEXLEO_OSAL_MEM_H
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #ifdef __cplusplus
 extern "C" {

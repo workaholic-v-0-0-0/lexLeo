@@ -15,7 +15,7 @@
 #ifndef LEXLEO_OSAL_MEM_ALIGN_H
 #define LEXLEO_OSAL_MEM_ALIGN_H
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 /**
  * @brief Maximum alignment used by portable OSAL memory helpers.

@@ -25,9 +25,9 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/mem/test/osal_mem_fake_provider.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_jmp.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_jmp.h"
 
 #include "lexleo_cmocka.h"
 
@@ -134,7 +134,7 @@ static int setup_dynamic_buffer_stream_t_lifecycle(void **state)
 {
 	LEXLEO_CMOCKA_INIT_SETUP(dynamic_buffer_stream_t_lifecycle, state, tc, fx);
 
-	fake_memory_reset();
+	fake_mem_reset();
 	if (tc->scenario == DYNAMIC_BUFFER_STREAM_T_LIFECYCLE_SCENARIO_OK_STATE_INJECTED_BY_TEST_INFRA) {
 		fx->buf_size = DYNAMIC_BUFFER_STREAM_DEFAULT_CAPACITY;
 		fx->buf = osal_mem_test_fake_ops()->malloc(fx->buf_size * sizeof(char));
@@ -163,7 +163,7 @@ static void test_dynamic_buffer_stream_t_lifecycle(void **state)
 	const dynamic_buffer_stream_env_t dynamic_buffer_stream_env = {
 		.mem_ops = osal_mem_test_fake_ops()
 	};
-	if (tc->scenario == DYNAMIC_BUFFER_STREAM_T_LIFECYCLE_SCENARIO_DYNAMIC_BUFFER_STREAM_HANDLE_OOM) { fake_memory_fail_only_on_call(1); }
+	if (tc->scenario == DYNAMIC_BUFFER_STREAM_T_LIFECYCLE_SCENARIO_DYNAMIC_BUFFER_STREAM_HANDLE_OOM) { fake_mem_fail_only_on_call(1); }
 
 	// ACT
 	dynamic_buffer_stream_status_t ret = dynamic_buffer_stream_create(&dynamic_buffer_stream, &dynamic_buffer_stream_env);
@@ -172,9 +172,9 @@ static void test_dynamic_buffer_stream_t_lifecycle(void **state)
 	if (tc->scenario == DYNAMIC_BUFFER_STREAM_T_LIFECYCLE_SCENARIO_DYNAMIC_BUFFER_STREAM_HANDLE_OOM) {
 		assert_int_equal(ret, DYNAMIC_BUFFER_STREAM_STATUS_OOM);
 		assert_ptr_equal(dynamic_buffer_stream, sentinel);
-		assert_true(fake_memory_no_leak());
-		assert_true(fake_memory_no_invalid_free());
-		assert_true(fake_memory_no_double_free());
+		assert_true(fake_mem_no_leak());
+		assert_true(fake_mem_no_invalid_free());
+		assert_true(fake_mem_no_double_free());
 		return;
 	}
 	assert_int_equal(ret, DYNAMIC_BUFFER_STREAM_STATUS_OK);
@@ -199,7 +199,7 @@ static void test_dynamic_buffer_stream_t_lifecycle(void **state)
 	const osal_mem_ops_t *mem_ops_snapshot = dynamic_buffer_stream_get_mem_ops(dynamic_buffer_stream);
 
 	// ARRANGE
-	if (tc->scenario == DYNAMIC_BUFFER_STREAM_T_LIFECYCLE_SCENARIO_DYNAMIC_BUFFER_OOM) { fake_memory_fail_only_on_call(1); }
+	if (tc->scenario == DYNAMIC_BUFFER_STREAM_T_LIFECYCLE_SCENARIO_DYNAMIC_BUFFER_OOM) { fake_mem_fail_only_on_call(1); }
 
 	// ACT
 	ret = dynamic_buffer_stream_complete_default_init(dynamic_buffer_stream, &dynamic_buffer_stream_cfg);
@@ -250,9 +250,9 @@ static void test_dynamic_buffer_stream_t_lifecycle(void **state)
 
 	// ASSERT
 	assert_int_equal(ret, STREAM_STATUS_OK);
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 }
 
 static const test_dynamic_buffer_stream_t_lifecycle_case_t CASE_DYNAMIC_BUFFER_STREAM_T_LIFECYCLE_DYNAMIC_BUFFER_STREAM_HANDLE_OOM = {
@@ -323,7 +323,7 @@ static int setup_dynamic_buffer_stream_stream_adapter_provider_t_lifecycle(void 
 {
 	LEXLEO_CMOCKA_INIT_SETUP(dynamic_buffer_stream_stream_adapter_provider_t_lifecycle, state, tc, fx);
 
-	fake_memory_reset();
+	fake_mem_reset();
 
 	*state = fx;
 	return 0;
@@ -350,7 +350,7 @@ static void test_dynamic_buffer_stream_stream_adapter_provider_t_lifecycle(void 
 	const dynamic_buffer_stream_env_t dynamic_buffer_stream_env = {
 		.mem_ops = osal_mem_test_fake_ops()
 	};
-	if (tc->scenario == DYNAMIC_BUFFER_STREAM_STREAM_ADAPTER_PROVIDER_T_LIFECYCLE_SCENARIO_OOM) { fake_memory_fail_only_on_call(1); }
+	if (tc->scenario == DYNAMIC_BUFFER_STREAM_STREAM_ADAPTER_PROVIDER_T_LIFECYCLE_SCENARIO_OOM) { fake_mem_fail_only_on_call(1); }
 
 	// ACT
 	dynamic_buffer_stream_status_t ret = dynamic_buffer_stream_create_adapter_provider(&stream_adapter_provider, &dynamic_buffer_stream_cfg, &dynamic_buffer_stream_env);
@@ -359,9 +359,9 @@ static void test_dynamic_buffer_stream_stream_adapter_provider_t_lifecycle(void 
 	if (tc->scenario == DYNAMIC_BUFFER_STREAM_STREAM_ADAPTER_PROVIDER_T_LIFECYCLE_SCENARIO_OOM) {
 		assert_int_equal(ret, DYNAMIC_BUFFER_STREAM_STATUS_OOM);
 		assert_ptr_equal(stream_adapter_provider, sentinel);
-		assert_true(fake_memory_no_leak());
-		assert_true(fake_memory_no_invalid_free());
-		assert_true(fake_memory_no_double_free());
+		assert_true(fake_mem_no_leak());
+		assert_true(fake_mem_no_invalid_free());
+		assert_true(fake_mem_no_double_free());
 		return;
 	}
 	assert_int_equal(ret, DYNAMIC_BUFFER_STREAM_STATUS_OK);
@@ -377,9 +377,9 @@ static void test_dynamic_buffer_stream_stream_adapter_provider_t_lifecycle(void 
 	stream_destroy_adapter_provider(stream_adapter_provider);
 
 	// ASSERT
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 }
 
 static const test_dynamic_buffer_stream_stream_adapter_provider_t_lifecycle_case_t CASE_DYNAMIC_BUFFER_STREAM_STREAM_ADAPTER_PROVIDER_T_LIFECYCLE_OOM = {

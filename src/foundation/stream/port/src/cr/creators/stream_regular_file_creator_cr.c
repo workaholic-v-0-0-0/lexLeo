@@ -19,7 +19,7 @@
 
 #include "osal/mem/osal_mem_ops.h"
 
-#include "policy/lexleo_assert.h"
+#include "lexleo_policy/lexleo_assert.h"
 
 stream_factory_status_t stream_create_regular_file_creator(
 	stream_regular_file_creator_t **out,

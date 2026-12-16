@@ -25,9 +25,9 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/mem/test/osal_mem_fake_provider.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_jmp.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_jmp.h"
 
 #include "lexleo_cmocka.h"
 
@@ -36,7 +36,7 @@
  *
  * Doubles:
  * - fake_adapter
- * - fake_memory
+ * - fake_mem
  *
  * See contract:
  * - @ref specifications_stream_create_regular_file_creator "stream_create_regular_file_creator() specifications".
@@ -98,7 +98,7 @@ static int setup_stream_regular_file_creator_t_lifecycle(void **state)
 		),
 		STREAM_FACTORY_STATUS_OK
 	);
-	fake_memory_reset();
+	fake_mem_reset();
 	fx->fake_mem = osal_mem_test_fake_ops();
 
 	*state = fx;
@@ -119,7 +119,7 @@ static void test_stream_regular_file_creator_t_lifecycle(void **state)
 	const test_stream_regular_file_creator_t_lifecycle_case_t *tc = fx->tc;
 
 	// ARRANGE
-	if (tc->scenario == STREAM_REGULAR_FILE_CREATOR_T_LIFECYCLE_SCENARIO_OOM) { fake_memory_fail_only_on_call(1); }
+	if (tc->scenario == STREAM_REGULAR_FILE_CREATOR_T_LIFECYCLE_SCENARIO_OOM) { fake_mem_fail_only_on_call(1); }
 	stream_regular_file_creator_t *file_creator_snapshot = fx->regular_file_creator;
 
 	// ACT
@@ -130,9 +130,9 @@ static void test_stream_regular_file_creator_t_lifecycle(void **state)
 		case STREAM_REGULAR_FILE_CREATOR_T_LIFECYCLE_SCENARIO_OOM:
 			assert_int_equal(ret, STREAM_FACTORY_STATUS_OOM);
 			assert_ptr_equal(fx->regular_file_creator, file_creator_snapshot);
-			assert_true(fake_memory_no_leak());
-			assert_true(fake_memory_no_invalid_free());
-			assert_true(fake_memory_no_double_free());
+			assert_true(fake_mem_no_leak());
+			assert_true(fake_mem_no_invalid_free());
+			assert_true(fake_mem_no_double_free());
 			return;
 		case STREAM_REGULAR_FILE_CREATOR_T_LIFECYCLE_SCENARIO_OK_DESTROY_TWICE:
 		case STREAM_REGULAR_FILE_CREATOR_T_LIFECYCLE_SCENARIO_OK:
@@ -151,9 +151,9 @@ static void test_stream_regular_file_creator_t_lifecycle(void **state)
 
 	// ASSERT
 	assert_null(fx->regular_file_creator);
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 }
 
 static const test_stream_regular_file_creator_t_lifecycle_case_t CASE_STREAM_REGULAR_FILE_CREATOR_T_LIFECYCLE_OOM = {

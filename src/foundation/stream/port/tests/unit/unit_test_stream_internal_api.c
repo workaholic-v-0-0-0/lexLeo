@@ -22,9 +22,9 @@
 #include "osal/mem/osal_mem.h"
 #include "osal/mem/test/osal_mem_fake_provider.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_jmp.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_jmp.h"
 
 #include "lexleo_cmocka.h"
 
@@ -71,7 +71,7 @@ static int setup_stream_factory_create_stream(void **state)
 {
 	LEXLEO_CMOCKA_INIT_SETUP(stream_factory_create_stream, state, tc, fx);
 
-	fake_memory_reset();
+	fake_mem_reset();
 	fx->fake_mem = osal_mem_test_fake_ops();
 	const stream_factory_cfg_t stream_factory_cfg = stream_default_factory_cfg();
 	assert_int_equal(stream_factory_cfg.fact_cap, 16);
@@ -119,7 +119,7 @@ static void test_stream_factory_create_stream(void **state)
 	stream_adapter_id_t adapter_id_arg = fx->fake_adapter_id;
 	if (tc->scenario == STREAM_FACTORY_CREATE_STREAM_SCENARIO_ADAPTER_PROVIDER_NOT_FOUND) { adapter_id_arg = "not_registered_adapter_id"; }
 	if (tc->scenario == STREAM_FACTORY_CREATE_STREAM_SCENARIO_BACKEND_CTOR_OOM) { fx->ctor_mock_spy.next_ret = STREAM_STATUS_OOM; }
-	if (tc->scenario == STREAM_FACTORY_CREATE_STREAM_SCENARIO_STREAM_HANDLE_OOM) { fake_memory_fail_only_on_call(1); }
+	if (tc->scenario == STREAM_FACTORY_CREATE_STREAM_SCENARIO_STREAM_HANDLE_OOM) { fake_mem_fail_only_on_call(1); }
 	stream_t *out_snapshot = fx->stream;
 
 	// ACT

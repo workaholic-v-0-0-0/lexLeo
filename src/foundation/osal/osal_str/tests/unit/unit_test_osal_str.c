@@ -32,7 +32,7 @@
 
 #include "lexleo_cmocka.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 /**
  * @brief Test `osal_str_default_ops()`.
@@ -57,7 +57,7 @@ static void test_osal_str_default_ops(void **state)
  * @brief Test `osal_str_ops_t::strdup()`.
  *
  * Doubles:
- * - fake_memory
+ * - fake_mem
  *
  * See contract:
  * - @ref testing_foundation_osal_str_unit_strdup "osal_str_ops_t::strdup() unit tests section"
@@ -161,9 +161,9 @@ static int setup_osal_str_strdup(void **state)
 	osal_memset(fx, 0, sizeof(*fx));
 	fx->tc = tc;
 
-	fake_memory_reset();
+	fake_mem_reset();
 	if (tc->scenario == OSAL_STR_STRDUP_SCENARIO_MALLOC_FAILS && tc->fail_call_idx > 0) {
-		fake_memory_fail_only_on_call(tc->fail_call_idx);
+		fake_mem_fail_only_on_call(tc->fail_call_idx);
 	}
 
 	fx->str_ops = osal_str_default_ops();
@@ -187,9 +187,9 @@ static int teardown_osal_str_strdup(void **state)
 		fx->mem_ops->free(fx->ret);
 	}
 
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 
 	osal_free(fx);
 	*state = NULL;

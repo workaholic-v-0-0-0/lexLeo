@@ -79,7 +79,7 @@ set(
         "${CMAKE_SOURCE_DIR}/docs/reference/reference.dox"
         "${CMAKE_SOURCE_DIR}/docs/user/user_guide.md"
         "${CMAKE_SOURCE_DIR}/src"
-        "${CMAKE_SOURCE_DIR}/tests/test_support"
+        "${CMAKE_SOURCE_DIR}/tests/support"
         "${STATIC_DOC_PAGES_DIR}"
         "${DYNAMIC_DOC_PAGES_DIR}"
 )
@@ -172,18 +172,18 @@ add_custom_target(
 add_dependencies(copy_doc_into_sources_directory docs)
 
 # open documentation in a new web browser window
-add_custom_target(open_doc
+add_custom_target(open_docs
     COMMAND ${CMAKE_COMMAND} -E echo "Opening documentation via Firefox..."
-    COMMAND $<TARGET_FILE:open_doc_executable> "${CMAKE_BINARY_DIR}/docs/html/index.html"
+    COMMAND $<TARGET_FILE:open_docs_executable> "${CMAKE_BINARY_DIR}/docs/html/index.html"
     DEPENDS docs
     COMMENT "Opening documentation via Firefox."
     VERBATIM
 )
 
 # update documentation on droplet
-add_custom_target(update_docs_on_droplet
+add_custom_target(deploy_docs
     COMMAND ${CMAKE_COMMAND} -E echo "Updating documentation on droplet..."
-    COMMAND $<TARGET_FILE:update_docs_on_droplet_executable> "${CMAKE_BINARY_DIR}"
+    COMMAND $<TARGET_FILE:deploy_docs_executable> "${CMAKE_BINARY_DIR}"
     DEPENDS docs
     COMMENT "Updating documentation on droplet."
     VERBATIM

@@ -57,7 +57,7 @@ static void test_osal_file_default_ops(void **state) {
  * @brief Scenarios for `osal_file_ops_t::open()`.
  *
  * Doubles:
- * - fake_memory
+ * - fake_mem
  *
  * See contracts:
  * - @ref specifications_osal_file_open
@@ -162,7 +162,7 @@ typedef enum {
  * @brief One parametric test case for `osal_file_ops_t::open()`.
  *
  * Notes:
- * - `fail_call_idx` is used by `fake_memory` to inject an allocation failure
+ * - `fail_call_idx` is used by `fake_mem` to inject an allocation failure
  *   on a specific call number.
  * - `expected_ret` is the expected returned value.
  * - `out_expect` expresses the expected postcondition on the fixture-managed
@@ -228,9 +228,9 @@ static int setup_osal_file_open(void **state)
 	osal_memset(fx, 0, sizeof(*fx));
 	fx->tc = tc;
 
-	fake_memory_reset();
+	fake_mem_reset();
 	if (tc->scenario == OSAL_FILE_OPEN_SCENARIO_OOM && tc->fail_call_idx > 0) {
-		fake_memory_fail_only_on_call(tc->fail_call_idx);
+		fake_mem_fail_only_on_call(tc->fail_call_idx);
 	}
 
 	// DI
@@ -260,9 +260,9 @@ static int teardown_osal_file_open(void **state)
 		fx->out = NULL;
 	}
 
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 
 	osal_free(fx);
 	*state = NULL;
@@ -674,7 +674,7 @@ static int setup_osal_file_read(void **state)
 	fx->tc = tc;
 
 	// DI
-	fake_memory_reset();
+	fake_mem_reset();
 	fx->mem_ops = osal_mem_test_fake_ops();
 
 	// prepare tmp file
@@ -736,9 +736,9 @@ static int teardown_osal_file_read(void **state)
 		fx->readable_osal_file = NULL;
 	}
 
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 
 	osal_free(fx);
 	*state = NULL;
@@ -1273,7 +1273,7 @@ static int setup_osal_file_write(void **state)
 	fx->tc = tc;
 
 	// DI
-	fake_memory_reset();
+	fake_mem_reset();
 	fx->mem_ops = osal_mem_test_fake_ops();
 
 	// prepare tmp file
@@ -1326,9 +1326,9 @@ static int teardown_osal_file_write(void **state)
 			fx->writable_osal_file = NULL;
 	}
 
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 
 	osal_free(fx);
 	*state = NULL;
@@ -1727,7 +1727,7 @@ static int setup_osal_file_flush(void **state)
 	fx->tc = tc;
 
 	// DI
-	fake_memory_reset();
+	fake_mem_reset();
 	fx->mem_ops = osal_mem_test_fake_ops();
 
 	// prepare tmp file
@@ -1773,9 +1773,9 @@ static int teardown_osal_file_flush(void **state)
 			fx->writable_osal_file = NULL;
 	}
 
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 
 	osal_free(fx);
 	*state = NULL;
@@ -1938,7 +1938,7 @@ static int setup_osal_file_close(void **state)
 	fx->tc = tc;
 
 	// DI
-	fake_memory_reset();
+	fake_mem_reset();
 	fx->mem_ops = osal_mem_test_fake_ops();
 
 	// prepare tmp file
@@ -1973,9 +1973,9 @@ static int teardown_osal_file_close(void **state)
 		fx->osal_file = NULL;
 	}
 
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 
 	osal_free(fx);
 	*state = NULL;
@@ -2192,7 +2192,7 @@ static int setup_osal_file_gets(void **state)
 	fx->tc = tc;
 
 	// DI
-	fake_memory_reset();
+	fake_mem_reset();
 	fx->mem_ops = osal_mem_test_fake_ops();
 	fx->file_ops = osal_file_default_ops();
 
@@ -2254,9 +2254,9 @@ static int teardown_osal_file_gets(void **state)
 		fx->readable_osal_file = NULL;
 	}
 
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 
 	osal_free(fx);
 	*state = NULL;

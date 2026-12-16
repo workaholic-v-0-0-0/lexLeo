@@ -2,5 +2,5 @@
  * @defgroup osal_env_tests_group osal_env tests
  * @ingroup osal_family_tests_group
  *
- * @brief Tests for the `osal_env` module.
+ * @brief Tests and test support for the `osal_env` module.
  */

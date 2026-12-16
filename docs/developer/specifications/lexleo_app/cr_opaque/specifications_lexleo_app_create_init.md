@@ -31,8 +31,10 @@ The currently supported action is `LEXLEO_APP_ACTION_CONTROL_VM`.
     - For `LEXLEO_APP_IO_STDIO` and `LEXLEO_APP_IO_BUFFER`,
       `path` and `mode` must be `NULL`.
     - For `LEXLEO_APP_IO_FILE`, `path` must point to a nonempty,
-      null-terminated file path and `mode` must be `"rb"`, `"wb"`,
-      or `"ab"`.
+      null-terminated file path.
+        - For `cfg->in`, `mode` must be `"rb"`.
+        - For `cfg->out` and `cfg->err`, `mode` must be `"wb"`
+          or `"ab"`.
 
 # Success
 
@@ -45,7 +47,8 @@ The currently supported action is `LEXLEO_APP_ACTION_CONTROL_VM`.
 - Creates the input, output, and error streams according to `cfg`.
 - For standard streams, binds input to stdin, output to stdout,
   and error to stderr.
-- Resolves the default log path.
+- Resolves the effective log-file path using the application configuration
+  and platform-specific defaults.
 - Creates the logger stream using that path and the `"ab"` opening mode.
 - Creates the logger borrowing the logger stream.
 - Sets `vm_in` to `in` and `vm_out` to `out` as borrowed aliases.

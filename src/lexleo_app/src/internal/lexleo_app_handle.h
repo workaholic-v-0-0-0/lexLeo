@@ -12,8 +12,8 @@
  * owned streams, logger and VM, and the log-path buffer.
  */
 
-#ifndef LEXLEO_LEXLEO_APP_HANDLE_H
-#define LEXLEO_LEXLEO_APP_HANDLE_H
+#ifndef LEXLEO_APP_HANDLE_H
+#define LEXLEO_APP_HANDLE_H
 
 #include "lexleo_app/common/lexleo_app_limits.h"
 #include "lexleo_app/common/lexleo_app_action_type.h"
@@ -63,4 +63,4 @@ struct lexleo_app_t {
 
 };
 
-#endif /* LEXLEO_LEXLEO_APP_HANDLE_H */
+#endif /* LEXLEO_APP_HANDLE_H */

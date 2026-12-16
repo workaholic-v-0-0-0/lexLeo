@@ -24,9 +24,10 @@
 
 #include "osal/time/test/osal_time_fake_provider.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_jmp.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_arg.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_jmp.h"
 
 #include "lexleo_cmocka.h"
 
@@ -136,7 +137,7 @@ static int setup_logger_default_t_lifecycle(void **state)
 	fake_stream_adapter_reset_instance(&fx->fake_stream_adapter);
 	fx->fake_stream = fake_stream_create_instance(&fx->fake_stream_adapter);
 	fake_time_reset();
-	fake_memory_reset();
+	fake_mem_reset();
 
 	*state = fx;
 	return 0;
@@ -162,7 +163,7 @@ static void test_logger_default_t_lifecycle(void **state) {
 			osal_time_test_fake_ops(),
 			osal_mem_test_fake_ops()
 		);
-	if (tc->scenario == LOGGER_DEFAULT_T_LIFECYCLE_SCENARIO_LOGGER_DEFAULT_HANDLE_OOM) { fake_memory_fail_only_on_call(1); }
+	if (tc->scenario == LOGGER_DEFAULT_T_LIFECYCLE_SCENARIO_LOGGER_DEFAULT_HANDLE_OOM) { fake_mem_fail_only_on_call(1); }
 
 	// ACT
 	logger_default_status_t ret = logger_default_create(&logger_default, &logger_default_env);
@@ -171,9 +172,9 @@ static void test_logger_default_t_lifecycle(void **state) {
 	if (tc->scenario == LOGGER_DEFAULT_T_LIFECYCLE_SCENARIO_LOGGER_DEFAULT_HANDLE_OOM) {
 		assert_int_equal(ret, LOGGER_DEFAULT_STATUS_OOM);
 		assert_ptr_equal(logger_default, sentinel);
-		assert_true(fake_memory_no_leak());
-		assert_true(fake_memory_no_invalid_free());
-		assert_true(fake_memory_no_double_free());
+		assert_true(fake_mem_no_leak());
+		assert_true(fake_mem_no_invalid_free());
+		assert_true(fake_mem_no_double_free());
 		return;
 	}
 	assert_int_equal(ret, LOGGER_DEFAULT_STATUS_OK);
@@ -204,9 +205,9 @@ static void test_logger_default_t_lifecycle(void **state) {
 
 	// ASSERT
 	assert_int_equal(destroy_ret, LOGGER_STATUS_OK);
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 }
 
 static const test_logger_default_t_lifecycle_case_t CASE_LOGGER_DEFAULT_T_LIFECYCLE_LOGGER_DEFAULT_HANDLE_OOM = {

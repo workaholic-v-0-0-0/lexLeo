@@ -21,9 +21,9 @@
 #include "osal/mem/test/osal_mem_fake_provider.h"
 #include "osal/file/test/osal_file_fake_provider.h"
 
-#include "policy/lexleo_cstd_types.h"
-#include "policy/lexleo_cstd_lib.h"
-#include "policy/lexleo_cstd_jmp.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_lib.h"
+#include "lexleo_policy/cstd/lexleo_cstd_jmp.h"
 
 #include "lexleo_cmocka.h"
 
@@ -114,7 +114,6 @@ typedef enum {
 	FS_STREAM_T_LIFECYCLE_SCENARIO_OPEN_FAILS_WITH_PERM_ERROR,
 	FS_STREAM_T_LIFECYCLE_SCENARIO_PATH_NULL,
 	FS_STREAM_T_LIFECYCLE_SCENARIO_PATH_EMPTY,
-	FS_STREAM_T_LIFECYCLE_SCENARIO_PATH_TOO_LONG,
 	FS_STREAM_T_LIFECYCLE_SCENARIO_OK_FILE_INJECTED_BY_TEST_INFRA,
 	FS_STREAM_T_LIFECYCLE_SCENARIO_OK_FILE_CREATED_BY_DEFAULT_INIT,
 	FS_STREAM_T_LIFECYCLE_SCENARIO_CLOSE_FAILS_WITH_IO_ERROR
@@ -136,7 +135,7 @@ static int setup_fs_stream_t_lifecycle(void **state)
 	LEXLEO_CMOCKA_INIT_SETUP(fs_stream_t_lifecycle, state, tc, fx);
 
 	fake_file_reset();
-	fake_memory_reset();
+	fake_mem_reset();
 
 	*state = fx;
 	return 0;
@@ -161,7 +160,7 @@ static void test_fs_stream_t_lifecycle(void **state)
 		.file_ops = osal_file_test_fake_ops(),
 		.mem_ops = osal_mem_test_fake_ops()
 	};
-	if (tc->scenario == FS_STREAM_T_LIFECYCLE_SCENARIO_FS_STREAM_HANDLE_OOM) { fake_memory_fail_only_on_call(1); }
+	if (tc->scenario == FS_STREAM_T_LIFECYCLE_SCENARIO_FS_STREAM_HANDLE_OOM) { fake_mem_fail_only_on_call(1); }
 
 	// ACT
 	fs_stream_status_t ret = fs_stream_create(&fs_stream, &fs_stream_env);
@@ -170,9 +169,9 @@ static void test_fs_stream_t_lifecycle(void **state)
 	if (tc->scenario == FS_STREAM_T_LIFECYCLE_SCENARIO_FS_STREAM_HANDLE_OOM) {
 		assert_int_equal(ret, FS_STREAM_STATUS_OOM);
 		assert_ptr_equal(fs_stream, sentinel);
-		assert_true(fake_memory_no_leak());
-		assert_true(fake_memory_no_invalid_free());
-		assert_true(fake_memory_no_double_free());
+		assert_true(fake_mem_no_leak());
+		assert_true(fake_mem_no_invalid_free());
+		assert_true(fake_mem_no_double_free());
 		return;
 	}
 	assert_int_equal(ret, FS_STREAM_STATUS_OK);
@@ -193,7 +192,6 @@ static void test_fs_stream_t_lifecycle(void **state)
 		.path = "valid_path",
 		.mode = "wb"
 	};
-	char too_long_path_storage[257];
 	switch (tc->scenario) {
 		case FS_STREAM_T_LIFECYCLE_SCENARIO_OPEN_OOM:
 			g_fake_file_ctrl_seq[0].next_open_status = OSAL_FILE_STATUS_OOM;
@@ -206,11 +204,6 @@ static void test_fs_stream_t_lifecycle(void **state)
 			break;
 		case FS_STREAM_T_LIFECYCLE_SCENARIO_PATH_EMPTY:
 			args.path = "";
-			break;
-		case FS_STREAM_T_LIFECYCLE_SCENARIO_PATH_TOO_LONG:
-			for (size_t i = 0; i < 256; i++) { too_long_path_storage[i] = '\a'; }
-			too_long_path_storage[256] = '\0';
-			args.path = too_long_path_storage;
 			break;
 		case FS_STREAM_T_LIFECYCLE_SCENARIO_OK_FILE_INJECTED_BY_TEST_INFRA:
 			fs_stream_inject_file(fs_stream, fake_file_to_osal_file(&fake_file_injected_by_test_infra));
@@ -250,9 +243,9 @@ static void test_fs_stream_t_lifecycle(void **state)
 			break;
 		case FS_STREAM_T_LIFECYCLE_SCENARIO_PATH_NULL:
 		case FS_STREAM_T_LIFECYCLE_SCENARIO_PATH_EMPTY:
-		case FS_STREAM_T_LIFECYCLE_SCENARIO_PATH_TOO_LONG:
 			assert_int_equal(ret, FS_STREAM_STATUS_INVALID);
 			assert_null(fs_stream_get_file(fs_stream));
+			assert_int_equal(g_fake_file_ctrl_seq[0].open_call_count, 0);
 			break;
 		case FS_STREAM_T_LIFECYCLE_SCENARIO_OK_FILE_INJECTED_BY_TEST_INFRA:
 			assert_int_equal(ret, FS_STREAM_STATUS_OK);
@@ -295,9 +288,9 @@ static void test_fs_stream_t_lifecycle(void **state)
 		assert_int_equal(fake_file_snapshot->close_call_count, 1);
 		assert_ptr_equal(fake_file_snapshot->last_close_stream, file_snapshot);
 	}
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 }
 
 static const test_fs_stream_t_lifecycle_case_t CASE_FS_STREAM_T_LIFECYCLE_FS_STREAM_HANDLE_OOM = {
@@ -325,11 +318,6 @@ static const test_fs_stream_t_lifecycle_case_t CASE_FS_STREAM_T_LIFECYCLE_PATH_E
 	.scenario = FS_STREAM_T_LIFECYCLE_SCENARIO_PATH_EMPTY,
 };
 
-static const test_fs_stream_t_lifecycle_case_t CASE_FS_STREAM_T_LIFECYCLE_PATH_TOO_LONG = {
-	.name = "fs_stream_t_lifecycle_path_too_long",
-	.scenario = FS_STREAM_T_LIFECYCLE_SCENARIO_PATH_TOO_LONG,
-};
-
 static const test_fs_stream_t_lifecycle_case_t CASE_FS_STREAM_T_LIFECYCLE_FILE_INJECTED_BY_TEST_INFRA = {
 	.name = "fs_stream_t_lifecycle_file_injected_by_test_infra",
 	.scenario = FS_STREAM_T_LIFECYCLE_SCENARIO_OK_FILE_INJECTED_BY_TEST_INFRA,
@@ -351,7 +339,6 @@ X(CASE_FS_STREAM_T_LIFECYCLE_OPEN_OOM) \
 X(CASE_FS_STREAM_T_LIFECYCLE_OPEN_FAILS_WITH_PERM_ERROR) \
 X(CASE_FS_STREAM_T_LIFECYCLE_PATH_NULL) \
 X(CASE_FS_STREAM_T_LIFECYCLE_PATH_EMPTY) \
-X(CASE_FS_STREAM_T_LIFECYCLE_PATH_TOO_LONG) \
 X(CASE_FS_STREAM_T_LIFECYCLE_FILE_INJECTED_BY_TEST_INFRA) \
 X(CASE_FS_STREAM_T_LIFECYCLE_FILE_CREATED_BY_DEFAULT_INIT) \
 X(CASE_FS_STREAM_T_LIFECYCLE_CLOSE_FAILS_WITH_IO_ERROR)
@@ -398,7 +385,7 @@ static int setup_fs_stream_stream_adapter_provider_t_lifecycle(void **state)
 {
 	LEXLEO_CMOCKA_INIT_SETUP(fs_stream_stream_adapter_provider_t_lifecycle, state, tc, fx);
 
-	fake_memory_reset();
+	fake_mem_reset();
 	fake_file_reset();
 
 	*state = fx;
@@ -426,7 +413,7 @@ static void test_fs_stream_stream_adapter_provider_t_lifecycle(void **state)
 		.file_ops = osal_file_test_fake_ops(),
 		.mem_ops = osal_mem_test_fake_ops()
 	};
-	if (tc->scenario == FS_STREAM_STREAM_ADAPTER_PROVIDER_T_LIFECYCLE_SCENARIO_OOM) { fake_memory_fail_only_on_call(1); }
+	if (tc->scenario == FS_STREAM_STREAM_ADAPTER_PROVIDER_T_LIFECYCLE_SCENARIO_OOM) { fake_mem_fail_only_on_call(1); }
 
 	// ACT
 	fs_stream_status_t ret = fs_stream_create_adapter_provider(&stream_adapter_provider, &fs_stream_cfg, &fs_stream_env);
@@ -435,9 +422,9 @@ static void test_fs_stream_stream_adapter_provider_t_lifecycle(void **state)
 	if (tc->scenario == FS_STREAM_STREAM_ADAPTER_PROVIDER_T_LIFECYCLE_SCENARIO_OOM) {
 		assert_int_equal(ret, FS_STREAM_STATUS_OOM);
 		assert_ptr_equal(stream_adapter_provider, sentinel);
-		assert_true(fake_memory_no_leak());
-		assert_true(fake_memory_no_invalid_free());
-		assert_true(fake_memory_no_double_free());
+		assert_true(fake_mem_no_leak());
+		assert_true(fake_mem_no_invalid_free());
+		assert_true(fake_mem_no_double_free());
 		return;
 	}
 	assert_int_equal(ret, FS_STREAM_STATUS_OK);
@@ -453,9 +440,9 @@ static void test_fs_stream_stream_adapter_provider_t_lifecycle(void **state)
 	stream_destroy_adapter_provider(stream_adapter_provider);
 
 	// ASSERT
-	assert_true(fake_memory_no_leak());
-	assert_true(fake_memory_no_invalid_free());
-	assert_true(fake_memory_no_double_free());
+	assert_true(fake_mem_no_leak());
+	assert_true(fake_mem_no_invalid_free());
+	assert_true(fake_mem_no_double_free());
 }
 
 static const test_fs_stream_stream_adapter_provider_t_lifecycle_case_t CASE_FS_STREAM_STREAM_ADAPTER_PROVIDER_T_LIFECYCLE_OOM = {

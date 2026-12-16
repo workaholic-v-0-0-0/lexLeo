@@ -12,8 +12,8 @@
  * dependencies supplied during VM construction.
  */
 
-#ifndef LEXLEO_LEXLEO_VM_CR_TYPES_H
-#define LEXLEO_LEXLEO_VM_CR_TYPES_H
+#ifndef LEXLEO_VM_CR_TYPES_H
+#define LEXLEO_VM_CR_TYPES_H
 
 #include "osal/mem/osal_mem_types.h"
 #include "osal/file/osal_file_types.h"
@@ -69,4 +69,4 @@ typedef struct lexleo_vm_env_t {
 
 } lexleo_vm_env_t;
 
-#endif /* LEXLEO_LEXLEO_VM_CR_TYPES_H */
+#endif /* LEXLEO_VM_CR_TYPES_H */

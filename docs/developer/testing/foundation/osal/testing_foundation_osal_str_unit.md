@@ -48,7 +48,7 @@ char *(*strdup)(const char *s, const osal_mem_ops_t *mem_ops);
 
 ## Test doubles
 
-- `fake_memory`
+- `fake_mem`
 
 ## Tested scenarios
 

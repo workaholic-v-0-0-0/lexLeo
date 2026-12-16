@@ -12,13 +12,13 @@
  * dynamic library paths, and application stream configuration.
  */
 
-#ifndef LEXLEO_LEXLEO_APP_CR_OPAQUE_TYPES_H
-#define LEXLEO_LEXLEO_APP_CR_OPAQUE_TYPES_H
+#ifndef LEXLEO_APP_CR_OPAQUE_TYPES_H
+#define LEXLEO_APP_CR_OPAQUE_TYPES_H
 
 #include "lexleo_app/common/lexleo_app_action_type.h"
-#include "lexleo_app/borrowers/lexleo_app_borrowers_api.h"
+#include "lexleo_app/common/lexleo_app_limits.h"
 
-#include "policy/lexleo_cstd_types.h"
+#include "lexleo_policy/cstd/lexleo_cstd_types.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -34,11 +34,11 @@ typedef struct lexleo_app_io_cfg_t {
 
 	lexleo_app_io_kind_t kind;
 
-	/** File path for FILE. Ignored for STDIO. */
+	/** File path for FILE. Must be NULL for STDIO and BUFFER. */
 	const char *path;
 
-	/** File opening mode for FILE: "rb", "wb", or "ab".
-	 * Ignored for STDIO. */
+	/** File opening mode for FILE.
+	 * Must be NULL for STDIO and BUFFER. */
 	const char *mode;
 
 } lexleo_app_io_cfg_t;
@@ -61,7 +61,7 @@ typedef struct lexleo_app_cfg_t {
 	 * A NULL first element denotes an empty list.
 	 * For INTERPRET, an empty list selects the configured input stream.
 	 * Unused for CONTROL_VM, HELP, and VERSION. */
-	const char *const input_paths[LEXLEO_APP_MAX_INPUT_PATHS];
+	const char *input_paths[LEXLEO_APP_MAX_INPUT_PATHS];
 
 	/**
 	 * NULL-terminated array of dynamic library paths.
@@ -71,7 +71,7 @@ typedef struct lexleo_app_cfg_t {
 	 *
 	 * For LINK, identifies libraries against which dynamic linkage
 	 * is to be prepared. */
-	const char *const input_dynamic_libraries[LEXLEO_APP_MAX_INPUT_DYN_LIB];
+	const char *input_dynamic_libraries[LEXLEO_APP_MAX_INPUT_DYN_LIB];
 
 	/**
 	 * Artifact destination for COMPILE, ASSEMBLE, or LINK.
@@ -101,4 +101,4 @@ typedef struct lexleo_app_cfg_t {
 }
 #endif
 
-#endif /* LEXLEO_LEXLEO_APP_CR_OPAQUE_TYPES_H */
+#endif /* LEXLEO_APP_CR_OPAQUE_TYPES_H */

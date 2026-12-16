@@ -4,23 +4,23 @@
 add_subdirectory(osal_tools)
 
 add_executable(
-    open_doc_executable
-    "open_doc.c"
+    open_docs_executable
+    "open_docs.c"
 )
 
 target_link_libraries(
-    open_doc_executable
+    open_docs_executable
     PRIVATE
         osal_tools
 )
 
 add_executable(
-    update_docs_on_droplet_executable
-    "update_docs_on_droplet.c"
+    deploy_docs_executable
+    "deploy_docs.c"
 )
 
 target_link_libraries(
-    update_docs_on_droplet_executable
+    deploy_docs_executable
     PRIVATE
         osal_process
         osal_str

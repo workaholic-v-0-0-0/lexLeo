@@ -23,7 +23,7 @@
 }
 
 #titlearea {
-    padding: 10px 20px;     /* espace gauche + droite */
+    padding: 10px 20px;
     box-sizing: border-box;
 }
 
@@ -46,8 +46,8 @@
 }
 
 #header-right {
-    flex-shrink: 0;          /* empêche le débordement */
-    padding-left: 12px;      /* petit espace avant GitHub */
+    flex-shrink: 0;
+    padding-left: 12px;
 }
 
 #header-right img {
