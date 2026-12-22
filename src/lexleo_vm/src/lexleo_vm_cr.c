@@ -51,7 +51,7 @@ lexleo_vm_env_t lexleo_vm_default_env(
 lexleo_vm_cfg_t lexleo_vm_default_cfg(void)
 {
 	return (lexleo_vm_cfg_t){
-		.reserved = 0
+		.rom_image_path = NULL
 	};
 }
 
@@ -99,6 +99,13 @@ void lexleo_vm_destroy(lexleo_vm_t **vm)
 	*vm = NULL;
 }
 
+static lexleo_vm_status_t lexleo_vm_initialize_rom(
+	lexleo_vm_t *vm,
+	const char *rom_image_path
+) {
+	// create a stream_t backed by a fs_stream whose path is cfg.rom_image_path
+}
+
 lexleo_vm_status_t lexleo_vm_complete_default_init(
 	lexleo_vm_t *vm,
 	const lexleo_vm_cfg_t *cfg
@@ -110,6 +117,10 @@ lexleo_vm_status_t lexleo_vm_complete_default_init(
 		   vm
 		&& cfg
 	);
+
+	/* todo */
+
+	lexleo_vm_status_t st = lexleo_vm_initialize_rom(vm, cfg->rom_image_path);
 
 	return LEXLEO_VM_STATUS_OK;
 }

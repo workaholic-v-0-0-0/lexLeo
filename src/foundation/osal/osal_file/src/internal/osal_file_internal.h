@@ -44,4 +44,4 @@ struct OSAL_FILE {
 	const osal_mem_ops_t *mem_ops;
 };
 
-#endif // LEXLEO_OSAL_FILE_INTERNAL_H
+#endif /* LEXLEO_OSAL_FILE_INTERNAL_H */

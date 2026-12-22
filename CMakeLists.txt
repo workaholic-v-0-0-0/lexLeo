@@ -14,8 +14,9 @@ else ()
     set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release RelWithDebInfo MinSizeRel)
 endif ()
 
+option(BUILD_TESTING "Build the tests." OFF)
+include(CTest)
 if (BUILD_TESTING)
-    include(CTest)
     add_subdirectory(tests)
 endif ()
 

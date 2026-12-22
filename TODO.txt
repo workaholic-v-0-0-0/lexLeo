@@ -1,10 +1,4 @@
-- extend stream test coverage:
-    - cover try_read_byte() in integration tests for all adapters;
-    - cover standard input preparation and restoration;
-    - cover preparation and restoration failures;
-    - verify OSAL status mapping;
-    - update test documentation.
-- migrate and reactivate the tests disabled during this migration:
+- migrate and reactivate the tests disabled:
     - osal_stdio_doubled stream integration tests
     - logger integration tests
     - logger_default unit tests
@@ -15,4 +9,4 @@
 - consider adding an optional memory-mapped compilation device to lexleo_vm
   to allow guest programs to compile LexLeo source code at runtime through
   an external host compiler service
-
+- add portable UTF-8 environment variable lookup to osal_env.

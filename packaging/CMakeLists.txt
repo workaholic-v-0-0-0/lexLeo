@@ -1,6 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Sylvain Labopin
 
+set(CPACK_PACKAGE_NAME "lexleo")
+set(CPACK_PACKAGE_VENDOR "Sylvain Labopin")
+set(CPACK_PACKAGE_VERSION "0.1.0")
+set(CPACK_PACKAGE_CONTACT "Sylvain Labopin")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "LexLeo virtual machine")
+set(CPACK_PACKAGE_DIRECTORY "${CMAKE_BINARY_DIR}/dist")
+
 if (WIN32)
     include(windows/windows_pack.cmake)
 elseif (APPLE)
@@ -11,11 +18,23 @@ else ()
     message(FATAL_ERROR "Unsupported platform for packaging")
 endif ()
 
-set(CPACK_PACKAGE_NAME "lexleo")
-set(CPACK_PACKAGE_VENDOR "Sylvain Labopin")
-set(CPACK_PACKAGE_VERSION "0.1.0")
-set(CPACK_PACKAGE_CONTACT "Sylvain Labopin")
-set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "LexLeo language command-line application")
-set(CPACK_OUTPUT_FILE_PREFIX "${CMAKE_BINARY_DIR}/dist")
+install(
+    TARGETS lexleo
+    RUNTIME DESTINATION bin
+)
+
+set(LEXLEO_FIRMWARE_DIR "share/lexleo/firmware")
+set(LEXLEO_ROM_IMAGE "${PROJECT_SOURCE_DIR}/firmware/boot.rom")
+
+install(
+    FILES "${LEXLEO_ROM_IMAGE}"
+    DESTINATION "${LEXLEO_FIRMWARE_DIR}"
+)
+
+configure_file(
+    "${LEXLEO_ROM_IMAGE}"
+    "${PROJECT_BINARY_DIR}/${LEXLEO_FIRMWARE_DIR}/boot.rom"
+    COPYONLY
+)
 
 include(CPack)

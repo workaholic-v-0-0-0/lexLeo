@@ -62,4 +62,4 @@ typedef enum osal_file_status {
 	OSAL_FILE_STATUS_IO
 } osal_file_status_t;
 
-#endif // LEXLEO_OSAL_FILE_TYPES_H
+#endif /* LEXLEO_OSAL_FILE_TYPES_H */

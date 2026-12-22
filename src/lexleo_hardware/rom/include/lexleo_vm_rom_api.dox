@@ -1,0 +1,12 @@
+/**
+ * @defgroup lexleo_vm_rom_api LexLeo VM ROM controller API
+ * @ingroup lexleo_hardware_group
+ *
+ * @brief Simulated random-access memory and controller operations.
+ *
+ * @details
+ * Defines the ROM representation and provides byte-level read and write
+ * operations using ROM-relative offsets.
+ *
+ * Physical address decoding is the responsibility of the interconnect.
+ */

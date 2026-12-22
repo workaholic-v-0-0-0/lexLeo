@@ -16,5 +16,6 @@
 #define LEXLEO_VM_HARDWARE_SPECS_H
 
 #define LEXLEO_VM_RAM_SIZE (64UL * 1024 * 1024) /* 64 MiO */
+#define LEXLEO_VM_ROM_SIZE (1UL * 1024 * 1024) /* 1 MiO */
 
 #endif /* LEXLEO_VM_HARDWARE_SPECS_H */

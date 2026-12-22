@@ -18,7 +18,9 @@
 #include "internal/lexleo_app_handle.h"
 #include "internal/lexleo_app_stream_owner_opaque_type.h"
 #include "internal/lexleo_app_cr_internal.h"
-#include "internal/lexleo_app_log_path.h"
+#include "internal/lexleo_app_config.h"
+#include "internal/lexleo_app_cr_platform.h"
+//#include "internal/lexleo_app_log_path.h"
 
 #include "lexleo_app/cr_opaque/lexleo_app_cr_opaque_api.h"
 

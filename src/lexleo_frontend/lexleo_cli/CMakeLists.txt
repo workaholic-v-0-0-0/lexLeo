@@ -34,11 +34,6 @@ target_link_libraries(
         lexleo_cli
 )
 
-install(
-    TARGETS lexleo
-    RUNTIME DESTINATION bin
-)
-
 set_target_properties(
     lexleo
     PROPERTIES

@@ -8,9 +8,9 @@
  * @brief Win32-specific application log-path services.
  *
  * @details
- * Provides the default application configuration path, default log-file
- * path resolution, and creation of the parent directory hierarchy
- * for the target log file on Windows.
+ * Provides the default application configuration path, default log-file path
+ * resolution, and creation of the parent directory hierarchy for the target
+ * log file on Windows.
  */
 
 #include "internal/lexleo_app_log_path.h"
