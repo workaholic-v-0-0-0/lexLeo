@@ -34,8 +34,7 @@
  * It is currently reserved for future options.
  */
 typedef struct lexleo_vm_cfg_t {
-	/** Reserved field kept to make the configuration structure non-empty. */
-	int reserved;
+	const char *rom_image_path;
 } lexleo_vm_cfg_t;
 
 /**

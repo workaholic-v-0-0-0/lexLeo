@@ -34,7 +34,7 @@ extern "C" {
  * See contract:
  * - @ref specifications_lexleo_vm_default_cfg
  */
-lexleo_vm_cfg_t lexleo_vm_default_cfg(void);
+lexleo_vm_cfg_t lexleo_vm_default_cfg(const char *rom_image_path);
 
 /**
  * @brief Returns a LexLeo VM environment from borrowed dependencies.

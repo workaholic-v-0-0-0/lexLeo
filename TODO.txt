@@ -1,18 +1,60 @@
-- extend stream test coverage:
-    - cover try_read_byte() in integration tests for all adapters;
-    - cover standard input preparation and restoration;
-    - cover preparation and restoration failures;
-    - verify OSAL status mapping;
-    - update test documentation.
-- migrate and reactivate the tests disabled during this migration:
+- complete the simulated hardware for `lexleo_vm`
+  Maintain the physical memory map in `lexleo_vm_hardware_specs.h` as
+  each component is implemented. Assign the RAM and ROM ranges and the
+  reset address in ROM. Add each device's MMIO range with its controller.
+  Check that the ranges do not overlap. Map the disk controller registers
+  into the physical address space. Keep disk blocks on the disk.
+  1. [x] RAM
+  2. [x] ROM
+  3. [ ] Input controller
+  4. [ ] Output controller
+  5. [ ] Programmable timer with an IRQ on expiry
+  6. [ ] Disk and disk controller
+  7. [ ] Interrupt controller
+         - Accept a separate request from each interrupt source.
+         - Apply interrupt masks and priorities.
+         - Assert one IRQ line to the CPU and supply the selected vector
+           when the CPU accepts an interrupt.
+  8. [ ] Interconnect
+         - Decode physical addresses and dispatch accesses using offsets
+           relative to the selected memory or device.
+         - Report BUS_ERROR for unmapped accesses and writes to ROM.
+  9. [ ] CPU and MMU
+         - Implement reset, instruction fetch, decode and execution of a
+           minimal instruction set with paging disabled.
+         - Implement kernel and user modes and privileged operations.
+         - Implement synchronous exceptions, hardware interrupt delivery,
+           context saving and return from an interrupt.
+         - Implement address translation, access checks and PAGE_FAULT.
+  Integration checks
+  - Raise timer and disk IRQs together. Servicing one must leave the
+    other pending until it is serviced or its source withdraws it.
+  - Run an infinite loop in user mode. Verify that a timer IRQ returns
+    control to the kernel without a system call.
+  - With paging enabled, verify that:
+    - accessing a non-present page triggers PAGE_FAULT;
+    - accessing a present and accessible page mapped to an unassigned
+      physical address triggers BUS_ERROR.
+  - Verify that user-mode code cannot disable hardware interrupts,
+    reprogram the timer or modify the interrupt controller configuration.
+
+- implement the VM execution loop in `lexleo_vm_run()`
+  - Execute CPU instructions.
+  - Advance simulated time.
+  - Update hardware devices.
+  - Route hardware interrupt requests through the interrupt controller.
+  - Handle VM halt conditions.
+
+- migrate and re-enable the following disabled test suites:
     - osal_stdio_doubled stream integration tests
     - logger integration tests
     - logger_default unit tests
     - lexleo_vm unit tests
     - lexleo_app unit tests
     - lexleo_app no_double integration tests
-- resume lexleo_vm development to support lexleo_app_run()
+
 - consider adding an optional memory-mapped compilation device to lexleo_vm
   to allow guest programs to compile LexLeo source code at runtime through
   an external host compiler service
 
+- add portable UTF-8 environment variable lookup to osal_env.

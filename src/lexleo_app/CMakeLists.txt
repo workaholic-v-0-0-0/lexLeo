@@ -29,26 +29,43 @@ target_link_libraries(
         lexleo_assert
 )
 
+set(CR_CONFIG_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/cr/config")
 set(
-    LOG_PATH_PROVIDER_DIR
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/cr/platform"
+    CR_CONFIG_SRC
+        "$<$<PLATFORM_ID:Windows>:${CR_CONFIG_SRC_DIR}/platform/lexleo_app_config_win32_defaults.c>"
+        "$<$<PLATFORM_ID:Darwin>:${CR_CONFIG_SRC_DIR}/platform/lexleo_app_config_macos_defaults.c>"
+        "$<$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,SunOS>:${CR_CONFIG_SRC_DIR}/platform/lexleo_app_config_linux_defaults.c>"
+        "${CR_CONFIG_SRC_DIR}/lexleo_app_config.c"
+)
+add_library(lexleo_app_cr_config STATIC ${CR_CONFIG_SRC})
+target_include_directories(
+    lexleo_app_cr_config
+    PUBLIC
+       "${CMAKE_CURRENT_SOURCE_DIR}/include/common"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src"
+)
+target_link_libraries(
+    lexleo_app_cr_config
+    PUBLIC
+        osal_mem
+        osal_file
+        osal_env
+        lexleo_policy_headers
+    PRIVATE
+        osal_str
+        lexleo_assert
+        lexleo_panic
 )
 
+set(CR_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/cr")
 set(
-    LOG_PATH_PROVIDER_SOURCE
-    "$<$<PLATFORM_ID:Windows>:${LOG_PATH_PROVIDER_DIR}/lexleo_app_log_path_win32.c>"
-    "$<$<PLATFORM_ID:Darwin>:${LOG_PATH_PROVIDER_DIR}/lexleo_app_log_path_macos.c>"
-    "$<$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,SunOS>:${LOG_PATH_PROVIDER_DIR}/lexleo_app_log_path_linux.c>"
+    CR_SRC
+    "$<$<PLATFORM_ID:Windows>:${CR_SRC_DIR}/platform/lexleo_app_cr_win32.c>"
+    "$<$<PLATFORM_ID:Darwin>:${CR_SRC_DIR}/platform/lexleo_app_cr_macos.c>"
+    "$<$<PLATFORM_ID:Linux,FreeBSD,OpenBSD,SunOS>:${CR_SRC_DIR}/platform/lexleo_app_cr_linux.c>"
+    "${CR_SRC_DIR}/lexleo_app_cr.c"
 )
-
-add_library(
-    lexleo_app_cr_opaque
-    STATIC
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/cr/lexleo_app_cr.c"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/cr/lexleo_app_log_path.c"
-        ${LOG_PATH_PROVIDER_SOURCE}
-)
-
+add_library(lexleo_app_cr_opaque STATIC ${CR_SRC})
 target_include_directories(
     lexleo_app_cr_opaque
     PUBLIC
@@ -69,6 +86,8 @@ target_link_libraries(
         lexleo_policy_headers
 
     PRIVATE
+
+        lexleo_app_cr_config
 
         osal_mem
         osal_stdio

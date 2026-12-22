@@ -30,7 +30,11 @@ The currently supported action is `LEXLEO_APP_ACTION_CONTROL_VM`.
 - Each distinct stream stored in the handle must be owned by the application.
 - An existing VM must borrow the streams, logger, and runtime operations
   associated with this application.
-- The borrowed dependencies stored in `app` must be supported and well-formed.
+- Each of `app->log_path` and `app->vm_rom_image_path` must contain an
+  empty string or a null-terminated path within its buffer.
+- The borrowed runtime operations must support the requested initialization.
+  Configuration uses `open`, `gets` and `close`. Creating a missing logger
+  stream also requires `mkdir`.
 - `cfg != NULL`.
 - `cfg->action` must be `LEXLEO_APP_ACTION_CONTROL_VM`.
 - Each non-NULL input path, dynamic-library path, and output path must
@@ -50,52 +54,76 @@ The currently supported action is `LEXLEO_APP_ACTION_CONTROL_VM`.
 
 - Returns `LEXLEO_APP_CR_STATUS_OK`.
 - Leaves `app` initialized for the requested action.
-- Copies `cfg->action` into `app->action`.
-- Copies every pointer in `cfg->input_paths` and
-  `cfg->input_dynamic_libraries` into the corresponding handle array.
-- Copies `cfg->output_path` into `app->output_path`.
-- Does not duplicate the strings designated by these pointers.
 - Preserves previously initialized or injected resources.
-- Preserves the existing `stream_owner_opaque` container.
-- If the stream factory and its three stream creators are absent,
-  creates them and stores them in that container.
-- Creates missing input, output, and error streams according to `cfg`.
-- For standard streams, binds input to stdin, output to stdout,
-  and error to stderr.
-- Resolves the log path if it is empty.
-- Creates a missing logger stream using the resolved or injected log path
-  and the `"ab"` opening mode.
-- Creates a missing logger borrowing the logger stream.
-- If `vm_in` is NULL, sets it to `in` as a borrowed alias.
-- If `vm_out` is NULL, sets it to `out` as a borrowed alias.
-- Preserves previously initialized or injected VM streams.
-- Creates a missing VM borrowing `vm_in`, `vm_out`, the logger,
-  and the runtime operations.
+- Leaves both `app->log_path` and `app->vm_rom_image_path` nonempty and
+  null-terminated.
+
+# Initialization order
+
+1. Copy the action, all input path pointers, all dynamic library path
+   pointers and the output path pointer from `cfg` into `app`.
+2. Initialize missing input, output and error streams, in that order.
+   Standard streams select stdin, stdout and stderr, respectively.
+3. Determine the configuration file path. Resolve both path settings with
+   `lexleo_app_resolve_cfg_file_info()`, even when paths or resources have
+   already been injected. A missing file selects platform defaults.
+4. Copy the resolved log path into `app->log_path` only if it is empty.
+5. If `app->logger_stream` is absent, prepare the parent directories of
+   `app->log_path` and create the stream in `"ab"` mode. An existing logger
+   stream skips both operations. The application does not create parent
+   directories for the configuration file or the ROM image.
+6. If the logger is absent, create one that borrows the logger stream.
+7. Preserve the stream owner container. If the factory and its three
+   creators are absent, create them and store them in that container.
+8. Copy the resolved ROM image path into `app->vm_rom_image_path` only
+   if it is empty.
+9. Set a missing `vm_in` to `in` and a missing `vm_out` to `out`.
+   Preserve any existing VM streams.
+10. If the VM is absent, pass `app->vm_rom_image_path` to
+    `lexleo_vm_default_cfg()` and supply that configuration to
+    `lexleo_vm_create_init()`. Preserve an existing VM.
 
 # Failure
 
-- Returns the status corresponding to the first initialization failure:
-    - `LEXLEO_APP_CR_STATUS_INPUT_INIT_ERROR` if input stream initialization fails.
-    - `LEXLEO_APP_CR_STATUS_OUTPUT_INIT_ERROR` if output stream initialization fails.
-    - `LEXLEO_APP_CR_STATUS_ERR_INIT_ERROR` if error stream initialization fails.
-    - `LEXLEO_APP_CR_STATUS_LOG_PATH_RESOLUTION_ERROR` if log-path resolution fails.
-    - `LEXLEO_APP_CR_STATUS_LOGGER_STREAM_INIT_ERROR` if logger stream initialization fails.
-    - `LEXLEO_APP_CR_STATUS_LOGGER_INIT_ERROR` if logger initialization fails.
-    - `LEXLEO_APP_CR_STATUS_STREAM_OWNER_OPAQUE_INIT_ERROR` if stream factory
-      or stream creator initialization fails.
-    - `LEXLEO_APP_CR_STATUS_VM_INIT_ERROR` if VM initialization fails.
-- Stops initialization at the first failure.
-- Does not destroy the application handle.
-- Resources retained by previously completed initialization steps remain
-  attached.
-- If stream factory or stream creator initialization fails, destroys
-  the factory and creators created by that step and resets their fields
-  to NULL.
-- Releases other resources acquired by the failing step that were not
-  retained or transferred to a retained resource.
-- Previously injected resources are preserved.
-- Does not guarantee restoration of the previous configuration fields.
-- Leaves the handle valid for destruction by `lexleo_app_destroy()`.
+Initialization stops at the first failed step and returns the corresponding
+status.
+
+- `LEXLEO_APP_CR_STATUS_INPUT_INIT_ERROR` if input stream initialization
+  fails.
+- `LEXLEO_APP_CR_STATUS_OUTPUT_INIT_ERROR` if output stream initialization
+  fails.
+- `LEXLEO_APP_CR_STATUS_ERR_INIT_ERROR` if diagnostic stream initialization
+  fails.
+- `LEXLEO_APP_CR_STATUS_CONFIG_PATH_RESOLUTION_ERROR` if the platform
+  cannot determine the configuration file path.
+- `LEXLEO_APP_CR_STATUS_CONFIG_RESOLUTION_ERROR` if reading or parsing the
+  configuration fails or a required default cannot be resolved. This can
+  happen even when a handle path is already set.
+- `LEXLEO_APP_CR_STATUS_LOGGER_PARENT_DIR_PREPARATION_ERROR` if preparation
+  of the selected log file's parent directories fails.
+- `LEXLEO_APP_CR_STATUS_LOGGER_STREAM_INIT_ERROR` if creation of the logger
+  stream fails.
+- `LEXLEO_APP_CR_STATUS_LOGGER_INIT_ERROR` if initialization of the logger
+  or its backend fails.
+- `LEXLEO_APP_CR_STATUS_STREAM_OWNER_OPAQUE_INIT_ERROR` if initialization
+  of the stream factory or any stream creator fails.
+- `LEXLEO_APP_CR_STATUS_VM_INIT_ERROR` if VM initialization fails. The
+  application does not retry with a different ROM image.
+
+## Cleanup
+
+- Failure to close the configuration file or the ROM image file invokes
+  `lexleo_panic()`. A panic bypasses the normal status return.
+- On an error return, the caller still owns the handle and can destroy it.
+  Previously injected resources and resources retained by completed steps
+  remain attached.
+- A failed factory or creator step destroys the factory and creators it
+  created and resets their fields to `NULL`.
+- The failing step releases other resources it acquired and did not retain
+  or transfer to a retained resource.
+- Earlier field assignments and filesystem changes may persist. In
+  particular, opening a stream in `"wb"` mode can truncate a file before
+  configuration resolution begins.
 
 # Ownership
 
@@ -108,6 +136,8 @@ The currently supported action is `LEXLEO_APP_ACTION_CONTROL_VM`.
 - Otherwise, a non-NULL `vm_in` or `vm_out` designates a distinct stream
   owned by the application.
 - The VM borrows its streams, logger, and runtime operations.
+- The handle owns both path buffers. VM initialization borrows the ROM
+  image path. No ownership of either path passes to the VM.
 - The runtime operations stored in the handle remain borrowed.
 - The strings designated by `input_paths`, `input_dynamic_libraries`,
   and `output_path` are borrowed and must remain valid throughout
@@ -123,3 +153,10 @@ The currently supported action is `LEXLEO_APP_ACTION_CONTROL_VM`.
 - This function prepares the requested action but does not execute it.
 - It does not start the VM.
 - It is safe to destroy the application after a failed call.
+
+# See also
+
+- @ref specifications_lexleo_app_platform_resolve_default_config_path
+- @ref specifications_lexleo_app_resolve_cfg_file_info
+- @ref specifications_lexleo_app_platform_ensure_parent_dir_exists
+- @ref specifications_lexleo_app_destroy

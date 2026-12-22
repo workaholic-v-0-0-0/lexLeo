@@ -24,7 +24,6 @@ typedef enum lexleo_app_status_t {
 	LEXLEO_APP_STATUS_OK,
 	LEXLEO_APP_STATUS_LOGGER_ERROR,
 	LEXLEO_APP_STATUS_VM_ERROR
-	// TODO
 } lexleo_app_status_t;
 
 #ifdef __cplusplus

@@ -1,2 +1,5 @@
 [logger]
 log_path=
+
+[vm]
+rom_image_path=

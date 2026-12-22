@@ -3,29 +3,42 @@
 # Signature
 
 ```c
-lexleo_vm_cfg_t lexleo_vm_default_cfg(void);
+lexleo_vm_cfg_t lexleo_vm_default_cfg(const char *rom_image_path);
 ```
 
 # Purpose
 
-Return the default configuration value used to create a LexLeo VM handle.
+Build the default VM configuration using the supplied ROM image path.
+
+# Preconditions
+
+- `rom_image_path` must point to a nonempty, null-terminated string.
 
 # Success
 
-- Returns a `lexleo_vm_cfg_t` value initialized with the module defaults.
+- Returns a `lexleo_vm_cfg_t` value whose `rom_image_path` field holds
+  the supplied pointer.
+- Performs no memory allocation or file I/O.
 
 # Failure
 
-- This function cannot fail.
+- This function cannot fail if the preconditions are satisfied.
 
 # Ownership
 
-- The returned configuration value is returned by value.
-- The caller owns the returned value.
+- The caller owns the returned configuration value.
+- The configuration borrows the path string. The caller must keep it
+  valid until the last initialization call that uses it returns.
 - No destructor is required for `lexleo_vm_cfg_t`.
 
 # Notes
 
-- The configuration structure is currently reserved for future options.
-- The returned value may be adjusted by Composition Root code before being
-  passed to `lexleo_vm_create()`.
+- Pass the configuration to `lexleo_vm_create_init()` or directly to
+  `lexleo_vm_complete_default_init()` after `lexleo_vm_create()`.
+- `lexleo_vm_complete_default_init()` loads the ROM image. An unreadable
+  image causes VM initialization to fail.
+
+# See also
+
+- @ref specifications_lexleo_vm_create_init
+- @ref specifications_lexleo_vm_complete_default_init

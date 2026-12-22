@@ -1,0 +1,6 @@
+/**
+ * @defgroup lexleo_vm_rom_unit_tests lexleo_vm_rom unit tests
+ * @ingroup lexleo_vm_rom_tests_group
+ *
+ * @brief Unit tests for the lexleo_vm_rom module.
+ */

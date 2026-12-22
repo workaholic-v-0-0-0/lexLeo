@@ -1,0 +1,10 @@
+/**
+ * @defgroup lexleo_app_common_api lexleo_app common API
+ * @ingroup lexleo_app_api
+ *
+ * @brief Common types and constants for `lexleo_app`.
+ *
+ * @details
+ * Defines application actions and configuration limits, and declares
+ * the opaque stream owner type.
+ */

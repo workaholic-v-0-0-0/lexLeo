@@ -33,7 +33,9 @@ ready for subsequent configuration and component initialization.
 - Initializes `action` to `LEXLEO_APP_ACTION_UNDEFINED`.
 - Initializes `in`, `out`, `err`, and `logger_stream` to `NULL`.
 - Initializes `logger` to `NULL`.
-- Initializes the log path to an empty string.
+- Initializes both `log_path` and `vm_rom_image_path` to empty strings.
+- Stores both path buffers in the handle. Each buffer holds
+  `LEXLEO_APP_PATH_BUFFER_SIZE` bytes, including the terminating null byte.
 - Allocates the container designated by `stream_owner_opaque`.
 - Initializes the stream factory and all stream creator fields
   in that container to `NULL`.
@@ -62,8 +64,9 @@ ready for subsequent configuration and component initialization.
 
 # Notes
 
-- Application configuration is supplied later to
-  `lexleo_app_complete_default_init()`.
+- The caller supplies the application configuration to
+  `lexleo_app_complete_default_init()`. That step locates the
+  configuration file and resolves the paths.
 - This function does not create streams, stream factories,
   stream creators, a logger, or a VM.
 - The newly created handle is not yet ready for `lexleo_app_run()`.

@@ -15,12 +15,13 @@
  * the supplied configuration and the default runtime environment.
  */
 
-#include "internal/lexleo_app_handle.h"
-#include "internal/lexleo_app_stream_owner_opaque_type.h"
-#include "internal/lexleo_app_cr_internal.h"
-#include "internal/lexleo_app_log_path.h"
-
 #include "lexleo_app/cr_opaque/lexleo_app_cr_opaque_api.h"
+
+#include "internal/lexleo_app_handle.h"
+#include "internal/cr/lexleo_app_cr_internal.h"
+#include "internal/cr/lexleo_app_cr_platform.h"
+#include "internal/cr/config/lexleo_app_config.h"
+#include "internal/lexleo_app_stream_owner_opaque_type.h"
 
 #include "osal/mem/osal_mem_ops.h"
 #include "osal/mem/osal_mem.h"
@@ -574,20 +575,46 @@ lexleo_app_cr_status_t lexleo_app_complete_default_init(
 		}
 	}
 
-	if (app->log_path[0] == '\0') {
-		bool ok =
-			lexleo_app_resolve_log_path(
-				app->log_path,
-				sizeof(app->log_path),
-				app->mem_ops,
-				app->file_ops
-			);
-		if (!ok) {
-			return LEXLEO_APP_CR_STATUS_LOG_PATH_RESOLUTION_ERROR;
-		}
+	/* Configuration file path resolution. */
+	char cfg_file_path[LEXLEO_APP_PATH_BUFFER_SIZE] = { 0 };
+	if (
+		!lexleo_app_platform_resolve_default_config_path(
+			cfg_file_path,
+			sizeof(cfg_file_path)
+		)
+	) {
+		return LEXLEO_APP_CR_STATUS_CONFIG_PATH_RESOLUTION_ERROR;
+	}
+	lexleo_app_cfg_file_info_t cfg_file_info = { 0 };
+	if (
+		!lexleo_app_resolve_cfg_file_info(
+			&cfg_file_info,
+			cfg_file_path,
+			app->mem_ops,
+			app->file_ops
+		)
+	) {
+		return LEXLEO_APP_CR_STATUS_CONFIG_RESOLUTION_ERROR;
 	}
 
+	/* Logger file path resolution. */
+	if (app->log_path[0] == '\0') {
+		osal_memcpy(
+			app->log_path,
+			cfg_file_info.log_path,
+			osal_strlen(cfg_file_info.log_path) + 1
+		);
+	}
+
+	/* Logger stream initialization. */
 	if (!app->logger_stream) {
+		if (
+			!lexleo_app_platform_ensure_parent_dir_exists(
+				app->log_path,
+				app->file_ops)
+		) {
+			return LEXLEO_APP_CR_STATUS_LOGGER_PARENT_DIR_PREPARATION_ERROR;
+		}
 		lexleo_app_io_cfg_t logger_stream_cfg = {
 			.kind = LEXLEO_APP_IO_FILE,
 			.path = app->log_path,
@@ -604,6 +631,7 @@ lexleo_app_cr_status_t lexleo_app_complete_default_init(
 		}
 	}
 
+	/* Logger initialization. */
 	if (!app->logger) {
 		logger_default_t *backend = NULL;
 		logger_default_env_t backend_env =
@@ -645,6 +673,15 @@ lexleo_app_cr_status_t lexleo_app_complete_default_init(
 		}
 	}
 
+	/* Virtual machine ROM image path initialization. */
+	if (app->vm_rom_image_path[0] == '\0') {
+		osal_memcpy(
+			app->vm_rom_image_path,
+			cfg_file_info.vm_rom_image_path,
+			osal_strlen(cfg_file_info.vm_rom_image_path) + 1
+		);
+	}
+
 	if (!app->vm_in) {
 		app->vm_in = app->in;
 	}
@@ -664,7 +701,10 @@ lexleo_app_cr_status_t lexleo_app_complete_default_init(
 				app->vm_out,
 				app->logger
 			);
-		lexleo_vm_cfg_t lexleo_vm_cfg = lexleo_vm_default_cfg();
+		lexleo_vm_cfg_t lexleo_vm_cfg =
+			lexleo_vm_default_cfg(
+				app->vm_rom_image_path
+			);
 		lexleo_vm_status_t lexleo_vm_status =
 			lexleo_vm_create_init(
 				&app->vm,

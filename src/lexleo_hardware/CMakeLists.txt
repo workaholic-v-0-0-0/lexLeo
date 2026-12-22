@@ -12,3 +12,4 @@ target_include_directories(
 )
 
 add_subdirectory(ram)
+add_subdirectory(rom)

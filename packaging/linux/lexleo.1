@@ -1,31 +1,71 @@
-.TH LEXLEO 1 "April 2026" "LexLeo 0.1.0" "User Commands"
+.TH LEXLEO 1 "December 2026" "LexLeo 0.1.0" "User Commands"
 
 .SH NAME
-lexleo \- LexLeo command-line application
+lexleo \- LexLeo virtual machine
 
 .SH SYNOPSIS
 .B lexleo
 
 .SH DESCRIPTION
-Runs the LexLeo language CLI.
+.B lexleo
+runs the LexLeo virtual machine.
+
+.SH CONFIGURATION
+The system-wide configuration file is located at
+.I /etc/lexleo/lexleo.conf
+.PP
+The following options are supported.
+.PP
+.RS
+.nf
+[logger]
+log_path=
+
+[vm]
+rom_image_path=
+.fi
+.RE
+.PP
+If the configuration file is missing, the application uses its
+default settings.
+
+.SS Logger options
+.TP
+.B log_path
+Specifies the destination of the application log file.
+If empty or omitted, the default log file path is used.
+When the log file is created, the application writes a probe
+message to it.
+
+.SS Virtual machine options
+.TP
+.B rom_image_path
+Specifies the binary firmware image used to initialize the
+virtual machine's ROM.
+If empty or omitted, the default ROM image is used.
+If the selected ROM image cannot be read or is invalid,
+virtual machine initialization fails.
 
 .SH FILES
 .TP
-/usr/bin/lexleo
-Executable command installed in the user PATH.
+.I /usr/bin/lexleo
+LexLeo executable.
 
 .TP
-/etc/lexleo/lexleo.conf
-System configuration file.
+.I /etc/lexleo/lexleo.conf
+System-wide configuration file.
 
 .TP
-/usr/share/doc/lexleo/README.txt
+.I /usr/share/lexleo/firmware/boot.rom
+Default ROM image.
+
+.TP
+.I /usr/share/doc/lexleo/README.txt
 Additional documentation.
 
 .TP
-$HOME/.local/state/lexleo/lexleo.log
-Default log file path used when no valid log_path is provided in the system
-configuration file.
+.I $HOME/.local/state/lexleo/lexleo.log
+Default application log file.
 
 .SH AUTHOR
 Sylvain Labopin

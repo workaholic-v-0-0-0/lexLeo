@@ -29,6 +29,7 @@
 #include "logger/common/logger_opaque_type.h"
 
 #include "lexleo_vm_ram/lexleo_vm_ram.h"
+#include "lexleo_vm_rom/lexleo_vm_rom.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -66,8 +67,11 @@ struct lexleo_vm_t {
 
 	/* Hardware components */
 
-	/** Embedded random-access memory. */
+	/** Embedded RAM. */
 	lexleo_vm_ram_t ram;
+
+	/** Embedded ROM. */
+	lexleo_vm_rom_t rom;
 
 	/* TODO: Other hardware components. */
 };

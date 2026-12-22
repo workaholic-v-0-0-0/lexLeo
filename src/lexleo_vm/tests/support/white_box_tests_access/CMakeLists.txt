@@ -20,6 +20,7 @@ target_link_libraries(
     PRIVATE
         lexleo_vm_cr
         lexleo_vm_ram
+        lexleo_vm_rom
         stream_cr
         logger_cr
 )

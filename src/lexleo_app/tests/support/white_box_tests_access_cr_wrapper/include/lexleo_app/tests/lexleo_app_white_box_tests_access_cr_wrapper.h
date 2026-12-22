@@ -29,18 +29,20 @@ extern "C" {
 #endif
 
 #define LEXLEO_APP_WHITE_BOX_TESTS_ACCESS_CR_WRAPPER_STATUS_MAP(X) \
-    X(OK)                            \
-    X(OOM)                           \
-    X(LOG_PATH_RESOLUTION_ERROR)     \
-    X(STREAM_ERROR)                  \
-    X(INPUT_INIT_ERROR)              \
-    X(OUTPUT_INIT_ERROR)             \
-    X(ERR_INIT_ERROR)                \
-    X(LOGGER_STREAM_INIT_ERROR)      \
-    X(LOGGER_INIT_ERROR)             \
-    X(STREAM_OWNER_OPAQUE_INIT_ERROR) \
-    X(VM_IN_INIT_ERROR)              \
-    X(VM_OUT_INIT_ERROR)             \
+    X(OK)									\
+    X(OOM)									\
+    X(STREAM_ERROR)							\
+    X(INPUT_INIT_ERROR)						\
+    X(OUTPUT_INIT_ERROR)					\
+    X(ERR_INIT_ERROR)						\
+    X(CONFIG_PATH_RESOLUTION_ERROR)			\
+    X(CONFIG_RESOLUTION_ERROR)				\
+    X(LOGGER_PARENT_DIR_PREPARATION_ERROR)	\
+    X(LOGGER_STREAM_INIT_ERROR)				\
+    X(LOGGER_INIT_ERROR)					\
+    X(STREAM_OWNER_OPAQUE_INIT_ERROR)		\
+    X(VM_IN_INIT_ERROR)						\
+    X(VM_OUT_INIT_ERROR)					\
     X(VM_INIT_ERROR)
 
 #define LEXLEO_APP_WHITE_BOX_TESTS_ACCESS_CR_WRAPPER_MAKE_STATUS(name) LEXLEO_APP_TEST_STATUS_##name,

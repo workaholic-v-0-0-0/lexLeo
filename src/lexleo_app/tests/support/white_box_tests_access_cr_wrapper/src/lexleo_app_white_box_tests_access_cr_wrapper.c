@@ -14,7 +14,7 @@
 
 #include "lexleo_app/tests/lexleo_app_white_box_tests_access_cr_wrapper.h"
 
-#include "internal/lexleo_app_cr_internal.h"
+#include "internal/cr/lexleo_app_cr_internal.h"
 
 #include "lexleo_policy/cstd/lexleo_cstd_lib.h"
 

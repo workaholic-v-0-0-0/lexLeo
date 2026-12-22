@@ -23,6 +23,7 @@ target_link_libraries(
         stream_borrower
         logger_borrower
         lexleo_vm_ram
+        lexleo_vm_rom
         lexleo_assert
         lexleo_policy_headers
 )
@@ -54,6 +55,7 @@ target_link_libraries(
         stdio_stream_cr
         fs_stream_cr
         lexleo_vm_ram
+        lexleo_vm_rom
         lexleo_assert
 )
 

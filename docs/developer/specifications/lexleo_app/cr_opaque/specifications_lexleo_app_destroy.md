@@ -57,6 +57,8 @@ attached to it.
 - Does not destroy borrowed runtime operations.
 - Does not free the borrowed strings designated by `input_paths`,
   `input_dynamic_libraries`, or `output_path`.
+- The `log_path` and `vm_rom_image_path` arrays are part of the handle.
+  Releasing the handle releases both buffers. Neither is freed separately.
 - Borrowed aliases introduce no additional destruction.
 - Other pointers held by the caller to the destroyed handle or its
   destroyed resources become invalid and are not reset by this function.

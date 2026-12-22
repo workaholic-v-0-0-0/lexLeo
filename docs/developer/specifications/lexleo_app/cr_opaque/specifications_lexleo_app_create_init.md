@@ -41,28 +41,33 @@ The currently supported action is `LEXLEO_APP_ACTION_CONTROL_VM`.
 - Returns `true`.
 - Stores a valid, fully initialized `lexleo_app_t` handle in `*out`.
 - Uses the default memory, standard I/O, file, string, and time operations.
-- Copies the requested action and path pointers into the handle without
-  duplicating the strings.
-- Creates the stream-owner container, stream factory, and stream creators.
-- Creates the input, output, and error streams according to `cfg`.
-- For standard streams, binds input to stdin, output to stdout,
-  and error to stderr.
-- Resolves the effective log-file path using the application configuration
-  and platform-specific defaults.
-- Creates the logger stream using that path and the `"ab"` opening mode.
-- Creates the logger borrowing the logger stream.
+- Copies the requested action and the pointers in `input_paths`,
+  `input_dynamic_libraries` and `output_path`. The strings remain borrowed.
+- Creates the input, output and error streams according to `cfg`.
+  Standard streams select stdin, stdout and stderr, respectively.
+- Determines the configuration file path and resolves the log file and
+  VM ROM image paths. Each missing or empty setting uses its own platform
+  default. A missing file selects both defaults.
+- Stores both resolved paths in the application handle.
+- Prepares the log file's parent directories and opens the log stream in
+  `"ab"` mode. The logger borrows this stream.
+- Creates the stream owner container, stream factory and stream creators.
 - Sets `vm_in` to `in` and `vm_out` to `out` as borrowed aliases.
-- Creates the VM borrowing those streams, the logger, and the runtime
-  operations.
+- Supplies the selected ROM image path to VM initialization. The VM borrows
+  the streams, logger and runtime operations.
 - Satisfies the success guarantees of
   `lexleo_app_complete_default_init()`.
 
 # Failure
 
-- Returns `false` if creation or initialization fails.
-- Releases all resources acquired for the application during this call.
-- Leaves `*out` unchanged.
-- Does not transfer a partially initialized handle to the caller.
+- Returns `false` if allocation or initialization fails. This includes
+  failure to determine the configuration file path, resolve the settings,
+  prepare the log directory, initialize the logger or initialize the VM.
+- On a `false` return, releases the resources acquired for the application,
+  leaves `*out` unchanged and transfers no partially initialized handle.
+- If closing the configuration file or the ROM image file fails,
+  `lexleo_panic()` is invoked. A stream backend close failure during
+  cleanup also triggers `lexleo_panic()`.
 
 # Ownership
 
@@ -75,6 +80,8 @@ The currently supported action is `LEXLEO_APP_ACTION_CONTROL_VM`.
 - The strings designated by `input_paths`, `input_dynamic_libraries`,
   and `output_path` are borrowed and must remain valid throughout
   their use by the application.
+- The handle owns the storage for `log_path` and `vm_rom_image_path`.
+  VM initialization borrows the ROM image path.
 - Ownership of `cfg` is not transferred.
 - The `cfg` structure itself is not retained.
 
@@ -85,5 +92,11 @@ The currently supported action is `LEXLEO_APP_ACTION_CONTROL_VM`.
 - Input paths, dynamic-library paths, and the output path are stored
   but are not used by the current VM control action.
 - This function does not execute the requested action or start the VM.
-- Failure cleanup releases resources but does not undo external effects
-  already produced, such as file creation or truncation.
+- Cleanup leaves earlier file creation, truncation and directory creation
+  in effect. Output streams may have opened before configuration failed.
+
+# See also
+
+- @ref specifications_lexleo_app_complete_default_init
+- @ref specifications_lexleo_app_resolve_cfg_file_info
+- @ref specifications_lexleo_app_destroy

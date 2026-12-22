@@ -10,6 +10,7 @@
  * LexLeo application instances.
  *
  * Sub-APIs:
+ * - @ref lexleo_app_common_api
  * - @ref lexleo_app_borrowers_api
  * - @ref lexleo_app_cr_opaque_api
  */

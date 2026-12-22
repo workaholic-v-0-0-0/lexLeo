@@ -29,7 +29,13 @@
 - @subpage specifications_lexleo_app_create
 - @subpage specifications_lexleo_app_complete_default_init
 
-## Log-file path management
+## Configuration resolution
 
-- @subpage specifications_lexleo_app_resolve_log_path
-- @subpage specifications_lexleo_app_platform_ensure_log_parent_dir_exists
+- @subpage specifications_lexleo_app_platform_resolve_default_config_path
+- @subpage specifications_lexleo_app_resolve_cfg_file_info
+- @subpage specifications_lexleo_app_platform_resolve_default_log_path
+- @subpage specifications_lexleo_app_platform_resolve_default_vm_rom_image_path
+
+## Parent directory preparation
+
+- @subpage specifications_lexleo_app_platform_ensure_parent_dir_exists

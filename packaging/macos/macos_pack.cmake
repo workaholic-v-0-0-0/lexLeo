@@ -8,11 +8,6 @@ configure_file(
 )
 
 install(
-    TARGETS lexleo
-    RUNTIME DESTINATION bin
-)
-
-install(
     FILES "${CMAKE_CURRENT_BINARY_DIR}/lexleo.conf"
     DESTINATION etc/lexleo
 )
